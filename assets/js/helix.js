@@ -1,155 +1,359 @@
-/* Compact helix wheel in the hero. Spins on its own. Scroll nudges it. */
+/* Homepage hero: a vanilla port of the "helix ribbon hero" pattern, laid out
+   like April's business card. APRIL / WRAY lands letter by letter with the
+   kicker above and the card's rule and tagline below. Scrolling pulls the two
+   lines apart while a ribbon of project images, bent round a helix, rises
+   through the screen and spins past. When it has gone, six projects drop into
+   a captioned, clickable grid.
+   Markup lives in index.html under [data-hx]. Ribbon images come from the
+   JSON block #hx-ribbon (3:2 images, up to twelve). */
 (function () {
-  var stage = document.getElementById("hero-wheel-stage");
-  var wheel = document.getElementById("hero-wheel");
-  var dataEl = document.getElementById("helix-projects");
-  if (!stage || !wheel || !dataEl) return;
+  var root = document.querySelector("[data-hx]");
+  if (!root) return;
+  var stage = root.querySelector(".hx-stage");
+  var view = root.querySelector(".hx-view");
+  var group = root.querySelector(".hx-group");
+  var screw = root.querySelector(".hx-screw");
+  var l1 = root.querySelector(".hx-l1");
+  var l2 = root.querySelector(".hx-l2");
+  var kicker = root.querySelector(".hx-kicker");
+  var foot = root.querySelector(".hx-foot");
+  var hint = root.querySelector(".hx-hint");
+  var grid = root.querySelector(".hx-grid");
+  var gridHead = root.querySelector(".hx-gridhead");
+  var dataEl = document.getElementById("hx-ribbon");
+  if (!stage || !view || !group || !screw || !l1 || !l2 || !grid || !dataEl) return;
 
-  var projects = JSON.parse(dataEl.textContent);
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var HELIX = { perTurn: 7, slices: 4, pitchK: 1.34, tiltZ: -14, tiltX: -8 };
+  var projects = JSON.parse(dataEl.textContent).slice(0, 12);
+  var ribbon = projects.slice().reverse();
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".hx-card"));
 
-  var fit = document.createElement("div");
-  fit.className = "helix-group";
-  var group = document.createElement("div");
-  group.className = "helix-group";
-  var screw = document.createElement("div");
-  screw.className = "helix-screw";
-  group.appendChild(screw);
-  fit.appendChild(group);
-  stage.appendChild(fit);
+  // ---- motion helpers ----
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(p, a, b) { return clamp01((p - a) / (b - a)); }
+  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeSine(t) { return 0.5 - 0.5 * Math.cos(Math.PI * t); }
+  function px(v) { return v.toFixed(2) + "px"; }
 
-  var sliceRefs = [];
-  var geom = null;
-  var spin = -0.55 * Math.PI;
+  var PHASE = {
+    chrome: [0, 0.07], split: [0.08, 0.36], helix: [0.02, 0.62],
+    grid: [0.53, 0.63], gridStagger: 0.026, gridScroll: [0.8, 1],
+    calmOut: [0.04, 0.2], calmIn: [0.42, 0.58]
+  };
+  var HELIX = { perTurn: 7, slices: 4, pitch: 1.34, tiltZ: -17, tiltX: -9 };
+  var S = HELIX.slices;
 
-  function face(src, j, sw, cw, ch, isBack) {
-    var el = document.createElement("div");
-    el.className = "helix-face" + (isBack ? " is-back" : " is-front");
-    el.style.backgroundImage = "url(\"" + src + "\")";
-    el.style.backgroundSize = cw + "px " + ch + "px";
-    el.style.backgroundPosition = (-j * sw) + "px 0";
-    el.style.backgroundRepeat = "no-repeat";
-    return el;
+  // ---- split the name into letters for the intro ----
+  function letters(el, delay0) {
+    var text = el.textContent.trim();
+    el.textContent = "";
+    var first = null;
+    for (var i = 0; i < text.length; i++) {
+      var s = document.createElement("span");
+      s.className = "hx-ch";
+      s.style.animationDelay = (delay0 + i * 0.05).toFixed(3) + "s";
+      s.textContent = text[i];
+      el.appendChild(s);
+      if (!first) first = s;
+    }
+    return first;
+  }
+  var lead = letters(l1, 0.08);
+  letters(l2, 0.34);
+
+  // ---- ribbon slices: two faces per slice so text never reads mirrored ----
+  var slices = [];
+  ribbon.forEach(function (pr) {
+    for (var j = 0; j < S * 2; j++) {
+      var d = document.createElement("div");
+      d.className = "hx-slice";
+      d.style.backgroundImage = "url(\"" + pr.src + "\")";
+      screw.appendChild(d);
+      slices.push(d);
+    }
+  });
+  var n = ribbon.length;
+
+  var L = { W: 0, H: 0 };
+  var shade = new Float32Array(slices.length).fill(-1);
+
+  function fontMetrics() {
+    // cap height and baseline (in a line-height: 1 box) as fractions of the size
+    var cap = 0.72, base = 0.86;
+    try {
+      var c = document.createElement("canvas").getContext("2d");
+      var fam = getComputedStyle(l1).fontFamily;
+      c.font = "400 100px " + fam;
+      var m = c.measureText("APRILWRAY");
+      if (m.actualBoundingBoxAscent) cap = m.actualBoundingBoxAscent / 100;
+      if (m.fontBoundingBoxAscent && m.fontBoundingBoxDescent) {
+        var fa = m.fontBoundingBoxAscent, fd = m.fontBoundingBoxDescent;
+        base = ((100 - (fa + fd)) / 2 + fa) / 100;
+      }
+    } catch (e) {}
+    return { cap: cap, base: base };
   }
 
-  function buildGeometry() {
-    var W = stage.clientWidth || wheel.clientWidth;
-    var H = stage.clientHeight || wheel.clientHeight;
-    if (W < 8 || H < 8) return;
-    var U = 720;
-    var cw = U * 0.34;
-    var ch = cw / 1.5;
-    var dTheta = (2 * Math.PI) / HELIX.perTurn;
-    var R = cw / dTheta;
-    var pitch = ch * HELIX.pitchK;
-    var sw = cw / HELIX.slices;
-    var dy = (pitch * dTheta) / HELIX.slices / (2 * Math.PI);
-    var skew = Math.atan(pitch / (2 * Math.PI * R)) * (180 / Math.PI);
-    var n = projects.length;
-    var span = pitch * (n - 1) * dTheta / (2 * Math.PI);
-    var scale = Math.min(W / (cw * 2.15), H / (ch * 2.35));
-    geom = { H: H, dTheta: dTheta, R: R, pitch: pitch, span: span, n: n, scale: scale };
-    stage.style.perspective = (U * 1.15) + "px";
+  function layout() {
+    var W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H) return;
+    L.W = W; L.H = H;
+    var mobile = W < 720;
+    var header = document.querySelector(".site-header");
+    var navH = header ? header.offsetHeight : 0;
+    L.navH = navH;
+    var g = mobile ? 16 : Math.max(20, Math.min(56, W * 0.035));
+    L.g = g;
 
-    screw.innerHTML = "";
-    sliceRefs = [];
-    var order = projects.slice().reverse();
-    for (var i = 0; i < order.length; i++) {
-      for (var j = 0; j < HELIX.slices; j++) {
-        var a = i * dTheta + (j + 0.5) * dTheta / HELIX.slices;
-        var y = -pitch * a / (2 * Math.PI);
-        var slice = document.createElement("div");
-        slice.className = "helix-slice";
-        slice.style.width = (sw + 2) + "px";
-        slice.style.height = ch + "px";
-        slice.style.transform =
-          "rotateY(" + (a * 180 / Math.PI) + "deg) translate3d(" + (-sw / 2 - 2) + "px, " + (y - ch / 2 + dy / 2) + "px, " + R + "px) skewY(" + (-skew) + "deg)";
-        slice.appendChild(face(order[i].src, j, sw, cw, ch, false));
-        slice.appendChild(face(order[i].src, j, sw, cw, ch, true));
-        screw.appendChild(slice);
-        sliceRefs.push({ a: a, front: slice.firstChild, back: slice.lastChild });
+    // helix geometry
+    var U = Math.max(Math.min(W, H * 1.6), H * 0.62);
+    L.cw = U * (mobile ? 0.46 : 0.4);
+    L.ch = L.cw / 1.5;
+    L.dTheta = (Math.PI * 2) / HELIX.perTurn;
+    L.R = L.cw / L.dTheta;
+    L.pitch = L.ch * HELIX.pitch;
+    L.persp = U * 1.05;
+    view.style.perspective = px(L.persp);
+    var sw = 2 * L.R * Math.sin(L.dTheta / S / 2);
+    var dy = (L.pitch * (L.dTheta / S)) / (Math.PI * 2);
+    var skew = (Math.atan2(dy, sw) * 180) / Math.PI;
+    for (var k = 0; k < slices.length; k++) {
+      var back = k % 2;
+      var i = Math.floor(k / (2 * S));
+      var j = Math.floor(k / 2) % S;
+      var a = i * L.dTheta + (j + 0.5) * (L.dTheta / S);
+      var y = -(L.pitch * a) / (Math.PI * 2);
+      var el = slices[k];
+      el.style.width = px(sw + 2);
+      el.style.height = px(L.ch);
+      el.style.backgroundSize = px(sw * S) + " " + px(L.ch);
+      el.style.backgroundPosition = px(1 - (back ? S - 1 - j : j) * sw) + " 0px";
+      el.style.transform =
+        "rotateY(" + ((a * 180) / Math.PI).toFixed(3) + "deg) translate3d(" + px(-sw / 2 - 1) + "," +
+        px(y - L.ch / 2 + dy / 2) + "," + px(L.R) + ") skewY(" + (-skew).toFixed(3) + "deg)" +
+        (back ? " translateX(" + px(sw + 2) + ") rotateY(180deg)" : "");
+    }
+
+    // headline, card layout: WRAY starts under the P (offset = width of the A)
+    L.zHead = -L.R * 0.45;
+    var s = L.persp / (L.persp - L.zHead);
+    l1.style.fontSize = "100px";
+    l2.style.fontSize = "100px";
+    var w1 = l1.offsetWidth / 100, w2 = l2.offsetWidth / 100;
+    var fm = fontMetrics();
+    var cap = fm.cap, base = fm.base;
+    var o2 = lead ? lead.offsetWidth / 100 : 0.7;
+    var lg = cap * 0.1;
+    var bw = Math.max(w1, o2 + w2);
+    var bh = cap * 2 + lg;
+    var availH = H - navH;
+    var f = Math.min((mobile ? 0.92 : 0.82) * W / bw, (mobile ? 0.34 : 0.5) * availH / bh);
+    var capH = cap * f;
+    var left = -(bw * f) / 2;
+    // centre the name block in the space under the header, nudged up a touch
+    var topY = navH / 2 + availH * -0.04 - (bh * f) / 2;
+    function place(el, x, capTop) {
+      el.style.fontSize = px(f / s);
+      el.dataset.x = String(x / s);
+      el.dataset.y = String((capTop - base * f + capH) / s);
+    }
+    place(l1, left, topY);
+    place(l2, left + o2 * f, topY + capH + lg * f);
+    L.blockL = W / 2 + left;
+    L.blockW = bw * f;
+    var blockTop = H / 2 + topY;
+    var blockBottom = blockTop + bh * f;
+    if (kicker) {
+      kicker.style.left = px(L.blockL);
+      kicker.style.top = px(blockTop - kicker.offsetHeight - Math.max(14, f * 0.16));
+    }
+    if (foot) {
+      foot.style.left = px(L.blockL);
+      foot.style.width = px(L.blockW);
+      foot.style.top = px(blockBottom + Math.max(18, f * 0.22));
+    }
+
+    // grid of six
+    var cols = mobile ? 2 : 3;
+    var gx = mobile ? 12 : Math.round(g * 0.6);
+    var gy = mobile ? 18 : Math.round(g * 0.75);
+    var capRow = mobile ? 34 : 40;
+    var headH = gridHead ? gridHead.offsetHeight + (mobile ? 10 : 16) : 0;
+    L.cols = cols;
+    var maxW = Math.min(W - 2 * g, 1440);
+    L.tw = (maxW - (cols - 1) * gx) / cols;
+    L.th = L.tw / 1.5;
+    var rows = Math.ceil(cards.length / cols);
+    L.gridH = headH + rows * (L.th + capRow) + (rows - 1) * gy;
+    // shrink tiles if six don't fit under the header
+    var room = H - navH - 2 * g;
+    if (L.gridH > room) {
+      var k2 = (room - headH - (rows - 1) * gy - rows * capRow) / (rows * L.th);
+      L.tw *= k2; L.th *= k2;
+      L.gridH = room;
+    }
+    L.gx0 = (W - (cols * L.tw + (cols - 1) * gx)) / 2;
+    L.top = navH + g;
+    L.headH = headH;
+    L.slot = cards.map(function (_, i) {
+      return { x: L.gx0 + (i % cols) * (L.tw + gx), y: headH + Math.floor(i / cols) * (L.th + capRow + gy) };
+    });
+    cards.forEach(function (c) {
+      var img = c.querySelector(".hx-card-img");
+      img.style.width = px(L.tw);
+      img.style.height = px(L.th);
+      c.style.width = px(L.tw);
+    });
+    if (gridHead) {
+      gridHead.style.left = px(L.gx0);
+      gridHead.style.width = px(cols * L.tw + (cols - 1) * gx);
+    }
+    draw(true);
+  }
+
+  var cur = 0, goal = 0;
+
+  function draw(force) {
+    var p = cur, W = L.W, H = L.H;
+    if (!W) return;
+    var calm = reduced;
+
+    // headline + chrome
+    var t = easeInOut(seg(p, PHASE.split[0], PHASE.split[1]));
+    var gone = t >= 1;
+    var out = calm ? 1 - seg(p, PHASE.calmOut[0], PHASE.calmOut[1]) : 1;
+    var shift = W * 0.95;
+    var z = L.zHead;
+    var s = L.persp / (L.persp - z);
+    function setHead(el, dx) {
+      el.style.transform = "translate3d(" + px(Number(el.dataset.x) + dx / s) + "," + px(Number(el.dataset.y)) + "," + px(z) + ")";
+      el.style.opacity = calm ? String(out) : gone ? "0" : "1";
+    }
+    setHead(l1, calm ? 0 : t * shift);
+    setHead(l2, calm ? 0 : -t * shift);
+    var cT = calm ? 1 - out : seg(p, PHASE.chrome[0], PHASE.chrome[1]);
+    if (kicker) { kicker.style.opacity = String(1 - cT); kicker.style.transform = "translateX(" + px(cT * 30) + ")"; }
+    if (foot) { foot.style.opacity = String(1 - cT); foot.style.transform = "translateY(" + px(cT * 30) + ")"; }
+    if (hint) hint.style.opacity = String(1 - cT);
+
+    // helix
+    var ht = seg(p, PHASE.helix[0], PHASE.helix[1]);
+    if (calm || ht <= 0 || ht >= 1) {
+      group.style.visibility = "hidden";
+    } else {
+      group.style.visibility = "visible";
+      var riseT = easeSine(ht) * 0.35 + ht * 0.65;
+      var phi = -0.85 * Math.PI + ht * 2.1 * Math.PI;
+      var span = (L.pitch * ((n - 1) * L.dTheta)) / (Math.PI * 2);
+      var reach = H / 2 + span / 2 + L.ch * 1.6;
+      var rise = reach - riseT * 2 * reach;
+      var screwY = -(L.pitch * phi) / (Math.PI * 2);
+      var centre = -(span / 2) + screwY;
+      group.style.transform = "translate3d(" + px(-W * 0.04) + "," + px(rise - centre) + "," + px(-L.R) + ") rotateZ(" + HELIX.tiltZ + "deg) rotateX(" + HELIX.tiltX + "deg)";
+      screw.style.transform = "rotateY(" + ((phi * 180) / Math.PI).toFixed(3) + "deg) translateY(" + px(screwY) + ")";
+      for (var k = 0; k < slices.length; k++) {
+        var i = Math.floor(k / (2 * S));
+        var j = Math.floor(k / 2) % S;
+        var a = i * L.dTheta + (j + 0.5) * (L.dTheta / S) + phi;
+        var c = k % 2 ? -Math.cos(a) : Math.cos(a);
+        if (c < -0.05) continue;
+        var b = 0.66 + 0.34 * Math.max(0, c);
+        if (force || Math.abs(b - shade[k]) > 0.015) {
+          shade[k] = b;
+          slices[k].style.filter = "brightness(" + b.toFixed(3) + ")";
+        }
       }
     }
-  }
 
-  function nudge() {
-    var rect = wheel.getBoundingClientRect();
-    var view = window.innerHeight || 1;
-    var passed = (view * 0.55 - rect.top) / (view + rect.height);
-    if (passed < -1) passed = -1;
-    if (passed > 1) passed = 1;
-    return passed * 1.15;
-  }
-
-  function render(phi) {
-    var g = geom;
-    if (!g) return;
-    var screwY = -g.pitch * phi / (2 * Math.PI);
-    var centre = -g.span / 2 + screwY;
-    fit.style.transform = "scale(" + g.scale + ")";
-    group.style.transform =
-      "translate3d(0px, " + (-centre) + "px, " + (-g.R) + "px) rotateZ(" + HELIX.tiltZ + "deg) rotateX(" + HELIX.tiltX + "deg)";
-    screw.style.transform = "rotateY(" + (phi * 180 / Math.PI) + "deg) translateY(" + screwY + "px)";
-    for (var s = 0; s < sliceRefs.length; s++) {
-      var ref = sliceRefs[s];
-      var c = Math.cos(ref.a + phi);
-      var frontOn = c > 0.04;
-      ref.front.style.visibility = frontOn ? "visible" : "hidden";
-      ref.back.style.visibility = frontOn ? "hidden" : "visible";
-      var bright = 0.66 + 0.34 * Math.max(0, frontOn ? c : -c);
-      var filter = "brightness(" + bright.toFixed(3) + ")";
-      ref.front.style.filter = filter;
-      ref.back.style.filter = filter;
+    // grid
+    var gs = easeInOut(seg(p, PHASE.gridScroll[0], PHASE.gridScroll[1]));
+    var avail = H - L.top - L.g;
+    var landY = Math.max(L.top, H * 0.4 - L.headH);
+    var endY = L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : L.top;
+    var baseY = landY + (endY - landY) * gs;
+    if (gridHead) {
+      var hT = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : seg(p, PHASE.grid[0] + 0.04, PHASE.grid[1] + 0.04);
+      gridHead.style.opacity = String(hT);
+      gridHead.style.transform = "translateY(" + px(baseY) + ")";
+      gridHead.style.visibility = hT > 0 ? "visible" : "hidden";
+    }
+    for (var ci = 0; ci < cards.length; ci++) {
+      var el = cards[ci], slot = L.slot[ci];
+      var a0 = PHASE.grid[0] + ci * PHASE.gridStagger;
+      var ct = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : easeOut(seg(p, a0, a0 + (PHASE.grid[1] - PHASE.grid[0])));
+      if (ct <= 0) { el.style.opacity = "0"; el.style.visibility = "hidden"; continue; }
+      el.style.visibility = "visible";
+      el.style.pointerEvents = ct > 0.97 ? "auto" : "none";
+      var img = el.querySelector(".hx-card-img");
+      var capEl = el.querySelector(".hx-cap");
+      if (calm) {
+        el.style.opacity = String(ct);
+        el.style.transform = "translate(" + px(slot.x) + "," + px(baseY + slot.y) + ")";
+        img.style.width = px(L.tw); img.style.height = px(L.th);
+        capEl.style.opacity = "1";
+        continue;
+      }
+      var kk = 1 - ct;
+      var grow = 1 + 0.4 * kk;
+      var w = L.tw * grow, h = L.th * grow;
+      var row = Math.floor(ci / L.cols), col = ci % L.cols;
+      var sx = slot.x - (w - L.tw) / 2, sy = baseY + slot.y;
+      var fromX = sx, fromY = sy;
+      if (row > 0) fromY = H + h * 0.1;
+      else if (col === 0) fromX = -w * 1.05;
+      else if (col === L.cols - 1) fromX = W + w * 0.05;
+      else fromY = -h * 1.05;
+      img.style.width = px(w); img.style.height = px(h);
+      el.style.width = px(w);
+      el.style.opacity = String(Math.min(1, ct * 3));
+      img.style.filter = kk > 0.01 ? "blur(" + (kk * 7).toFixed(2) + "px)" : "";
+      el.style.transform = "translate(" + px(sx + (fromX - sx) * kk) + "," + px(sy + (fromY - sy) * kk) + ") perspective(" + px(L.persp) + ") rotateX(" + (kk * 16).toFixed(2) + "deg)";
+      capEl.style.opacity = String(seg(ct, 0.8, 1));
     }
   }
 
-  buildGeometry();
-  render(reduced ? spin : spin + nudge());
+  function target() {
+    var r = root.getBoundingClientRect();
+    var run = r.height - stage.offsetHeight;
+    return run > 0 ? clamp01(-r.top / run) : 0;
+  }
 
-  var active = false;
-  var raf = 0;
-  var last = 0;
-
-  function frame(now) {
-    if (!active) return;
-    var dt = last ? Math.min(40, now - last) : 16;
+  var raf = 0, last = 0, visible = true;
+  function tick(now) {
+    var dt = Math.min(64, now - last);
     last = now;
-    spin += dt * 0.00055;
-    render(spin + nudge());
-    raf = window.requestAnimationFrame(frame);
+    goal = target();
+    if (reduced) cur = goal;
+    else {
+      cur += (goal - cur) * (1 - Math.exp(-dt / 110));
+      if (Math.abs(goal - cur) < 0.00005) cur = goal;
+    }
+    draw(false);
+    raf = visible ? requestAnimationFrame(tick) : 0;
   }
 
-  function wake() {
-    if (reduced || active) return;
-    active = true;
-    last = 0;
-    raf = window.requestAnimationFrame(frame);
-  }
-  function sleep() {
-    active = false;
-    if (raf) window.cancelAnimationFrame(raf);
-  }
-
-  if (!reduced) {
-    var observer = new IntersectionObserver(function (entries) {
-      var on = false;
-      for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) on = true;
-      if (on) wake();
-      else sleep();
-    }, { threshold: 0 });
-    observer.observe(wheel);
-    window.addEventListener("scroll", function () {
-      if (!active) render(spin + nudge());
-    }, { passive: true });
+  function start() {
+    layout();
+    cur = goal = target();
+    draw(true);
+    root.setAttribute("data-ready", "true");
+    var io = new IntersectionObserver(function (es) {
+      visible = es[es.length - 1].isIntersecting;
+      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    });
+    io.observe(root);
+    var ro = new ResizeObserver(function () { layout(); });
+    ro.observe(stage);
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
   }
 
-  var resizeTimer = 0;
-  window.addEventListener("resize", function () {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(function () {
-      buildGeometry();
-      render(spin + (reduced ? 0 : nudge()));
-    }, 120);
-  });
+  // Lay out once the face is in (or after 2.5 s), so the name is measured once.
+  var started = false;
+  function go() { if (!started) { started = true; start(); } }
+  window.setTimeout(go, 2500);
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load("400 100px \"Archivo Black\"").catch(function () {}).then(go);
+  } else go();
 })();
