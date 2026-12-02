@@ -5,7 +5,7 @@
    through the screen and spins past. When it has gone, six projects drop into
    a captioned, clickable grid.
    Markup lives in index.html under [data-hx]. Ribbon images come from the
-   JSON block #hx-ribbon (3:2 images, up to twelve). */
+   JSON block #hx-ribbon (3:2 images, up to fourteen). */
 (function () {
   var root = document.querySelector("[data-hx]");
   if (!root) return;
@@ -24,7 +24,7 @@
   if (!stage || !view || !group || !screw || !l1 || !l2 || !grid || !dataEl) return;
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var projects = JSON.parse(dataEl.textContent).slice(0, 12);
+  var projects = JSON.parse(dataEl.textContent).slice(0, 14);
   var ribbon = projects.slice().reverse();
   var cards = Array.prototype.slice.call(grid.querySelectorAll(".hx-card"));
 
@@ -41,7 +41,7 @@
     grid: [0.53, 0.63], gridStagger: 0.026, gridScroll: [0.8, 1],
     calmOut: [0.04, 0.2], calmIn: [0.42, 0.58]
   };
-  var HELIX = { perTurn: 7, slices: 4, pitch: 1.34, tiltZ: -17, tiltX: -9 };
+  var HELIX = { perTurn: 7, slices: 4, pitch: 1.3, tiltZ: -11, tiltX: -7 };
   var S = HELIX.slices;
 
   // ---- split the name into letters for the intro ----
@@ -258,7 +258,7 @@
         var a = i * L.dTheta + (j + 0.5) * (L.dTheta / S) + phi;
         var c = k % 2 ? -Math.cos(a) : Math.cos(a);
         if (c < -0.05) continue;
-        var b = 0.66 + 0.34 * Math.max(0, c);
+        var b = 0.84 + 0.16 * Math.max(0, c);
         if (force || Math.abs(b - shade[k]) > 0.015) {
           shade[k] = b;
           slices[k].style.filter = "brightness(" + b.toFixed(3) + ")";
