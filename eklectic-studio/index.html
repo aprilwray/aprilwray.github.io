@@ -3,213 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eklectic Studio · Furniture and homewares</title>
-<meta name="description" content="Rooms with a point of view. Eklectic Studio is a colour-forward interiors and styling concept.">
+<title>Eklectic Studio · Rooms with a point of view</title>
+<meta name="description" content="Colour-forward interiors and styling in Melbourne. Bold patterns, sculptural furniture and unexpected finishes, in rooms that still feel like homes.">
 <link rel="canonical" href="https://aprilwray.github.io/eklectic-studio/">
-<meta name="theme-color" content="#3f1f4b">
-<meta property="og:title" content="Eklectic Studio · Furniture and homewares">
-<meta property="og:description" content="Rooms with a point of view. Eklectic Studio is a colour-forward interiors and styling concept.">
+<meta name="theme-color" content="#3a1646">
+<meta property="og:title" content="Eklectic Studio · Rooms with a point of view">
+<meta property="og:description" content="Colour-forward interiors and styling in Melbourne. Bold patterns, sculptural furniture and unexpected finishes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aprilwray.github.io/eklectic-studio/">
-<meta property="og:image" content="https://aprilwray.github.io/assets/images/work/eklectic-studio/photo-24.webp">
+<meta property="og:image" content="https://aprilwray.github.io/assets/images/home/sites/eklectic-studio-desktop.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-  @font-face { font-family:"Archivo Black"; src:url("/assets/fonts/archivo-black.woff2") format("woff2"); font-display:swap; }
-  :root { --bg:#fde6d6; --surface:#fff3ea; --ink:#3f1f4b; --soft:#6a4b72; --accent:#b5c23f; --deep:#3f1f4b; --on-deep:#fde6d6;
-    --head:"Archivo Black","Arial Black",Impact,sans-serif; --body:"Segoe UI",system-ui,-apple-system,sans-serif;
-    --hweight:400; --hcase:uppercase; --htrack:-0.03em; --radius:0px; --btn-radius:0px; }
-  body { background: repeating-linear-gradient(90deg, #fde6d6 0 86px, #fdeee3 86px 172px); }
-  .hl { background: var(--accent); color: var(--ink); padding: 0 .12em; }
-  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-weight: 800; font-size: .78rem; }
-  .btn { text-transform: uppercase; letter-spacing: .08em; font-weight: 800; }
-  .product { background: var(--surface); }
-  .tag { background: var(--accent); color: var(--ink); font-weight: 800; text-transform: uppercase; font-size: .7rem; }
-  .value:nth-child(1) { background: var(--deep); color: var(--on-deep); }
-  .value:nth-child(2) { background: var(--accent); }
-  .value:nth-child(3) { background: var(--surface); }
-  
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
-  img { max-width: 100%; height: auto; display: block; }
-  main { overflow-x: clip; }
-  a { color: inherit; }
-  h1, h2, h3 { font-family: var(--head); font-weight: var(--hweight); text-transform: var(--hcase); letter-spacing: var(--htrack); line-height: 1.02; margin: 0; }
-  p { margin: 0; }
-  .wrap { width: min(1280px, 100% - 32px); margin-inline: auto; }
-  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .btn { display: inline-flex; align-items: center; gap: .5em; padding: 1em 1.7em; border-radius: var(--btn-radius); background: var(--deep); color: var(--on-deep); text-decoration: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; transition: transform .25s, background .25s, color .25s; }
-  .btn:hover { transform: translateY(-2px); background: var(--accent); color: var(--ink); }
-  .btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
-  .btn.ghost:hover { background: var(--on-deep); color: var(--deep); }
-  .announce { text-align: center; font-size: .8rem; padding: .55rem 1rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
-  header.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
-  .nav-logo img { height: clamp(26px, 3.4vw, 40px); width: auto; }
-  .nav-links { display: flex; gap: 1.8rem; }
-  .nav-links a { text-decoration: none; font-weight: 600; }
-  .nav-links a:hover { color: var(--accent); }
-  .cart { display: inline-flex; align-items: center; gap: .45rem; background: transparent; color: var(--ink); border: 1.5px solid currentColor; border-radius: var(--btn-radius); padding: .45rem .95rem; font: inherit; font-weight: 700; cursor: pointer; }
-  .cart b { background: var(--accent); color: var(--ink); min-width: 1.6em; padding: 0 .4em; border-radius: 999px; text-align: center; transition: transform .3s; }
-  .cart b.bump { transform: scale(1.4); }
-  section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
-  .eyebrow { margin-bottom: .8rem; }
-  .head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
-  .head h2 { font-size: clamp(2.1rem, 4.6vw, 3.8rem); }
-  .lede { font-size: clamp(1.05rem, 1.5vw, 1.22rem); color: var(--soft); max-width: 34rem; margin: 1.4rem 0 2rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
-
-  /* hero variants */
-  .hero-overlay { position: relative; padding: 0; min-height: min(88vh, 780px); display: grid; align-items: center; background: var(--deep); color: var(--on-deep); overflow: hidden; }
-  .hero-overlay > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
-  .hero-overlay .copy { position: relative; margin-left: auto; width: min(34rem, 46%); padding: 3rem clamp(1.5rem, 5vw, 5rem) 3rem 0; }
-  .hero-overlay h1 { font-size: clamp(3rem, 6.4vw, 6rem); }
-  .hero-overlay .lede { color: color-mix(in srgb, var(--on-deep) 78%, transparent); }
-  .hero-overlay .btn { background: var(--on-deep); color: var(--deep); }
-  .hero-overlay .btn.ghost { background: transparent; color: var(--on-deep); }
-  .hero-split .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-  .hero-split h1 { font-size: clamp(3rem, 7.4vw, 7rem); }
-  .hero-split .media { position: relative; }
-  .hero-split .media img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: var(--radius); }
-  .hotspot { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 6px color-mix(in srgb, var(--surface) 45%, transparent); display: grid; place-items: center; text-decoration: none; font-weight: 800; color: var(--ink); animation: pulse 2.4s ease-in-out infinite; }
-  .hotspot span { position: absolute; left: 50%; bottom: 140%; transform: translateX(-50%); white-space: nowrap; background: var(--deep); color: var(--on-deep); font-size: .78rem; padding: .3rem .6rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .hotspot:hover span, .hotspot:focus-visible span { opacity: 1; }
-  @keyframes pulse { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--surface) 0%, transparent); } }
-  .hero-framed .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-  .hero-framed h1 { font-size: clamp(3rem, 7vw, 6.6rem); }
-  .frame { border: clamp(10px, 1.4vw, 18px) solid var(--accent); transform: rotate(-4deg); box-shadow: 0 30px 60px -30px rgba(29,18,112,.5); }
-  .frame img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
-
-  /* products */
-  .filters { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .filters button { font: inherit; font-weight: 700; font-size: .85rem; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); padding: .45rem 1rem; border-radius: var(--btn-radius); cursor: pointer; }
-  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  .products { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: clamp(1rem, 2vw, 1.6rem); }
-  .product { border-radius: var(--radius); scroll-margin-top: 6rem; transition: transform .35s; }
-  .product:hover { transform: translateY(-4px); }
-  .product[hidden] { display: none; }
-  .product .ph { position: relative; overflow: hidden; border-radius: calc(var(--radius) * .7); aspect-ratio: 4/5; background: var(--surface); }
-  .product .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
-  .product:hover .ph img { transform: scale(1.05); }
-  .tag { position: absolute; top: 12px; left: 12px; padding: .28rem .7rem; border-radius: var(--btn-radius); font-size: .76rem; }
-  .product-row { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin: 1rem .2rem .2rem; }
-  .product h3 { font-size: 1.15rem; line-height: 1.15; }
-  .price { font-weight: 700; white-space: nowrap; }
-  .product p.note { margin: 0 .2rem .9rem; color: var(--soft); font-size: .92rem; }
-  .swatches { display: flex; gap: .35rem; margin: 0 .2rem .9rem; }
-  .swatches i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
-  .add { margin-left: .2rem; font: inherit; font-weight: 700; font-size: .85rem; background: transparent; color: var(--ink); border: 1.5px solid var(--ink); border-radius: var(--btn-radius); padding: .5rem 1rem; cursor: pointer; transition: background .2s, color .2s; }
-  .add:hover, .add.added { background: var(--ink); color: var(--bg); }
-
-  /* feature */
-  .feature .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .feature.flip .grid { grid-template-columns: 1fr 1.15fr; }
-  .feature.flip .media { order: 2; }
-  .feature .media img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: var(--radius); }
-  .feature h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); }
-  .feature p.body { margin: 1.2rem 0 1.8rem; color: var(--soft); max-width: 34rem; }
-
-  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-  .value { border-radius: var(--radius); padding: 2rem; }
-  .value h3 { font-size: 1.35rem; margin-bottom: .5rem; }
-
-  .look { display: grid; gap: 1.2rem; grid-template-columns: repeat(var(--n), 1fr); }
-  .look img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: var(--radius); }
-  .look.framed { gap: clamp(1.5rem, 4vw, 3rem); padding: 1rem 0; }
-  .look.framed figure { margin: 0; border: 12px solid var(--accent); transform: rotate(-3deg); }
-  .look.framed figure:nth-child(2) { transform: rotate(2.5deg) translateY(1.5rem); }
-  .look.framed img { border-radius: 0; }
-  figure { margin: 0; }
-
-  .signup { text-align: center; }
-  .signup h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
-  .signup p.body { color: var(--soft); margin: 1rem auto 1.8rem; max-width: 40ch; }
-  .signup form { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
-  .signup input { font: inherit; border: 1.5px solid var(--ink); border-radius: var(--btn-radius); padding: .95rem 1.3rem; min-width: min(320px, 100%); background: var(--surface); color: var(--ink); }
-  .signup .note { min-height: 1.5em; margin-top: 1rem; font-weight: 700; }
-
-  footer { background: var(--deep); color: var(--on-deep); padding: 4rem 0 2rem; }
-  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
-  .foot img { height: clamp(34px, 4vw, 52px); width: auto; margin-bottom: 1rem; }
-  .foot h3 { font-family: var(--body); text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 700; margin-bottom: .7rem; }
-  .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
-  .foot a { text-decoration: none; }
-  .foot a:hover { text-decoration: underline; }
-  .base { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid color-mix(in srgb, var(--on-deep) 30%, transparent); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .85rem; }
-
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
-
-  @media (max-width: 960px) {
-    .products { grid-template-columns: repeat(2, 1fr); }
-    .nav-links { display: none; }
-  }
-  @media (max-width: 860px) {
-    .hero-split .grid, .hero-framed .grid, .feature .grid, .feature.flip .grid { grid-template-columns: 1fr; }
-    .feature.flip .media { order: 0; }
-    .values, .foot { grid-template-columns: 1fr; }
-    .look { grid-template-columns: 1fr; }
-    .look.framed figure:nth-child(2) { transform: rotate(2.5deg); }
-    .hero-overlay { min-height: 0; display: block; }
-    .hero-overlay > img { position: static; height: auto; aspect-ratio: 3/2; }
-    .hero-overlay .copy { width: auto; margin: 0; padding: 2.5rem 16px 3rem; }
-  }
-  @media (max-width: 480px) {
-    .products { grid-template-columns: 1fr 1fr; gap: .8rem; }
-    .product h3 { font-size: .98rem; }
-    .product-row { flex-direction: column; align-items: flex-start; gap: .2rem; }
-    .add { padding: .45rem .8rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
-  }
-</style>
+<meta name="twitter:title" content="Eklectic Studio · Rooms with a point of view">
+<meta name="twitter:description" content="Colour-forward interiors and styling in Melbourne. Bold patterns, sculptural furniture and unexpected finishes.">
+<meta name="twitter:image" content="https://aprilwray.github.io/assets/images/home/sites/eklectic-studio-desktop.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/eklectic-studio/room-issue.css">
 </head>
 <body>
-<p class="announce">Free delivery across metro Melbourne · Shop the room, not just the chair</p>
-<header class="nav"><div class="wrap nav-inner">
-  <a class="nav-logo" href="#top" aria-label="Eklectic Studio home"><img src="/assets/images/work/eklectic-studio/logo-color.png" alt="Eklectic Studio" width="1400" height="372"></a>
-  <nav class="nav-links" aria-label="Shop"><a href="#shop">Shop</a><a href="#rooms">Rooms</a><a href="#story">Hallway</a><a href="#visit">Visit</a></nav>
-  <button class="cart" type="button" aria-live="polite">Bag <b id="cart-count">0</b></button>
-</div></header>
+<div class="page">
+<header class="mast">
+  <div class="l mono">Issue 01 · The Lilac Room</div>
+  <a href="#top"><img src="/assets/images/work/eklectic-studio/logo-color.png" alt="Eklectic Studio" width="1400" height="372"></a>
+  <div class="r mono"><a href="#rooms">Rooms</a> &nbsp; <a href="#pieces">Pieces</a> &nbsp; <a href="#book">Book a styling call</a></div>
+</header>
 <main id="top">
-<section class="hero-split"><div class="wrap grid"><div class="reveal"><p class="eyebrow">New season · The Lilac Room</p><h1>Live a little <span class='hl'>louder.</span></h1><p class="lede">Rooms with a point of view. Eklectic Studio is a colour-forward interiors and styling concept. It mixes bold patterns, sculptural furniture and unexpected finishes in rooms that still feel like homes.</p><div class="actions"><a class="btn" href="#shop">Shop the room</a><a class="btn ghost" href="#visit">Visit the studio</a></div></div><div class="media reveal"><img src="/assets/images/work/eklectic-studio/photo-24.webp" alt="A plum velvet armchair, a chartreuse bubble stool and a chrome side table against a lilac striped wall." width="1536" height="1024" fetchpriority="high"><a class="hotspot" href="#p-cloud-chair" style="left:76%;top:62%">+<span>Cloud Velvet Armchair</span></a><a class="hotspot" href="#p-bubble-stool" style="left:28%;top:76%">+<span>Bubble Side Stool</span></a><a class="hotspot" href="#p-petal-table" style="left:42%;top:52%">+<span>Petal Side Table</span></a></div></div></section>
-<section id="shop"><div class="wrap"><div class="head"><div><p class="eyebrow">Shop</p><h2>Statement pieces.</h2></div><div class="filters" role="group" aria-label="Filter products"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="seating" aria-pressed="false">Seating</button><button type="button" data-f="tables" aria-pressed="false">Tables</button><button type="button" data-f="decor" aria-pressed="false">Lighting &amp; decor</button></div></div><div class="products" style="--cols:4"><article class="product reveal" id="p-cloud-chair" data-c="seating"><div class="ph"><img src="/assets/images/work/eklectic-studio/products/cloud-chair.webp" alt="Cloud Velvet Armchair: Swivel base, plum velvet" width="640" height="800" loading="lazy"><span class="tag">New</span></div><div class="product-row"><h3>Cloud Velvet Armchair</h3><span class="price">$2,890</span></div><p class="note">Swivel base, plum velvet</p><button class="add" type="button">Add to bag</button></article><article class="product reveal" id="p-bubble-stool" data-c="seating"><div class="ph"><img src="/assets/images/work/eklectic-studio/products/bubble-stool.webp" alt="Bubble Side Stool: Chartreuse resin" width="640" height="800" loading="lazy"></div><div class="product-row"><h3>Bubble Side Stool</h3><span class="price">$340</span></div><p class="note">Chartreuse resin</p><button class="add" type="button">Add to bag</button></article><article class="product reveal" id="p-petal-table" data-c="tables"><div class="ph"><img src="/assets/images/work/eklectic-studio/products/petal-table.webp" alt="Petal Side Table: Brushed stainless steel" width="640" height="800" loading="lazy"></div><div class="product-row"><h3>Petal Side Table</h3><span class="price">$690</span></div><p class="note">Brushed stainless steel</p><button class="add" type="button">Add to bag</button></article><article class="product reveal" id="p-totem-table" data-c="tables"><div class="ph"><img src="/assets/images/work/eklectic-studio/products/totem-table.webp" alt="Totem Dining Table: Oxblood lacquer, seats four" width="640" height="800" loading="lazy"><span class="tag">Bestseller</span></div><div class="product-row"><h3>Totem Dining Table</h3><span class="price">$3,400</span></div><p class="note">Oxblood lacquer, seats four</p><button class="add" type="button">Add to bag</button></article><article class="product reveal" id="p-rib-chair" data-c="seating"><div class="ph"><img src="/assets/images/work/eklectic-studio/products/rib-chair.webp" alt="Rib Dining Chair: Corduroy and chrome" width="640" height="800" loading="lazy"></div><div class="product-row"><h3>Rib Dining Chair</h3><span class="price">$780</span></div><p class="note">Corduroy and chrome</p><button class="add" type="button">Add to bag</button></article><article class="product reveal" id="p-wave-mirror" data-c="decor"><div class="ph"><img src="/assets/images/work/eklectic-studio/products/wave-mirror.webp" alt="Wave Mirror: Polished steel frame" width="640" height="800" loading="lazy"></div><div class="product-row"><h3>Wave Mirror</h3><span class="price">$890</span></div><p class="note">Polished steel frame</p><button class="add" type="button">Add to bag</button></article><article class="product reveal" id="p-lacquer-console" data-c="tables"><div class="ph"><img src="/assets/images/work/eklectic-studio/products/lacquer-console.webp" alt="Lacquer Console: Plum lacquer, three pillars" width="640" height="800" loading="lazy"></div><div class="product-row"><h3>Lacquer Console</h3><span class="price">$2,450</span></div><p class="note">Plum lacquer, three pillars</p><button class="add" type="button">Add to bag</button></article><article class="product reveal" id="p-globe-pendant" data-c="decor"><div class="ph"><img src="/assets/images/work/eklectic-studio/products/globe-pendant.webp" alt="Globe Pendant: Opal glass, brass stem" width="640" height="800" loading="lazy"></div><div class="product-row"><h3>Globe Pendant</h3><span class="price">$420</span></div><p class="note">Opal glass, brass stem</p><button class="add" type="button">Add to bag</button></article></div></div></section>
-<section class="feature flip" id="story" style="padding-top:0"><div class="wrap grid"><div class="media reveal"><img src="/assets/images/work/eklectic-studio/photo-26.webp" alt="A plum lacquer console under a wavy steel mirror in a hallway with checkerboard tiles and a chartreuse door." width="1536" height="1024" loading="lazy"></div><div class="reveal"><p class="eyebrow">The hallway edit</p><h2>First impressions, sorted.</h2><p class="body">A console that doubles as a sculpture, a mirror that refuses to be square and a runner in candy stripes. Your hallway is the first room people see, so make it say something.</p><a class="btn" href="#shop">Shop the hallway</a></div></div></section>
-<section id="rooms" style="padding-top:0"><div class="wrap"><div class="head"><div><p class="eyebrow">Rooms</p><h2>Dining, dressed up.</h2></div></div><div class="look" style="--n:2"><figure class="reveal"><img src="/assets/images/work/eklectic-studio/photo-25.webp" alt="A round oxblood lacquer dining table with corduroy chrome chairs on a blue checkerboard rug." width="1536" height="1024" loading="lazy"></figure><figure class="reveal"><img src="/assets/images/work/eklectic-studio/photo-24.webp" alt="The Lilac Room with the Cloud Velvet Armchair." width="1536" height="1024" loading="lazy"></figure></div></div></section>
-<section style="padding-top:0"><div class="wrap values"><div class="value reveal"><h3>Made in Melbourne</h3><p>Lacquer, upholstery and steel finished by local makers.</p></div><div class="value reveal"><h3>Built to keep</h3><p>Solid frames, removable covers and a ten-year structural warranty.</p></div><div class="value reveal"><h3>Styled for free</h3><p>Book a free 30-minute styling call with every order over $1,500.</p></div></div></section>
-<section class="signup" id="visit" style="padding-top:0"><div class="wrap"><p class="eyebrow">The studio</p><h2>Come and sit in everything.</h2><p class="body">Our Collingwood showroom is open Thursday to Sunday. Join the list for new drops and studio sale dates.</p><form data-mock novalidate><label class="visually-hidden" for="email">Email</label><input id="email" type="email" placeholder="you@email.com" autocomplete="off"><button class="btn" type="submit">Join the list</button></form><p class="note" aria-live="polite"></p></div></section>
-</main>
-<footer><div class="wrap">
-  <div class="foot">
-    <div><img src="/assets/images/work/eklectic-studio/logo-peach.png" alt="Eklectic Studio" width="1400" height="372"><p>Rooms with a point of view.</p></div>
-    <div><h3>Shop</h3><ul><li><a href="#shop">All pieces</a></li><li><a href="#story">The hallway edit</a></li></ul></div>
-    <div><h3>Eklectic Studio</h3><ul><li><a href="#visit">The studio</a></li><li><a href="/work/eklectic-studio.html">Case study</a></li><li><a href="/work/">More work by April</a></li></ul></div>
+<section class="cover">
+  <div class="rail mono">Colour-forward interiors &amp; styling · Melbourne · Est. 2026</div>
+  <h1>Rooms with a <i>point</i> of view.</h1>
+  <div class="swatches">
+    <div class="mono">In this room</div>
+    <div class="sw"><span class="mono">Velvet · Aubergine</span><i style="background:#3a1646"></i></div>
+    <div class="sw"><span class="mono">Stripe · Lilac</span><i style="background:repeating-linear-gradient(90deg,#d9cbe8 0 6px,#f4eef6 6px 12px)"></i></div>
+    <div class="sw"><span class="mono">Checker · Ink + Bone</span><i style="background:conic-gradient(#1b1320 25%,#f4eef6 0 50%,#1b1320 0 75%,#f4eef6 0) 0 0/16px 16px"></i></div>
+    <div class="sw"><span class="mono">Brushed aluminium</span><i style="background:repeating-linear-gradient(95deg,#dcdad6 0 2px,#b5b3af 2px 4px)"></i></div>
   </div>
-  <div class="base"><p>© 2026 Eklectic Studio</p><p>Brand, site and art direction by April Wray</p></div>
-</div></footer>
+  <figure class="img1">
+    <img src="/assets/images/work/eklectic-studio/photo-24.webp" alt="Lilac stripes, an aubergine velvet chair and a checkerboard floor" width="1536" height="1024">
+    <figcaption class="cap mono"><span>Fig. 1 — The Lilac Living Room</span><span>Plate 01 / 12</span></figcaption>
+  </figure>
+  <figure class="img2">
+    <img src="/assets/images/work/eklectic-studio/photo-25.webp" alt="An oxblood dining table against lilac walls" width="1536" height="1024">
+    <figcaption class="cap mono"><span>Fig. 2 — Dinner, dressed</span></figcaption>
+  </figure>
+  <div class="stamp" aria-hidden="true"><div><b>Still<br>a home</b>Bold, not<br>a showroom</div></div>
+  <p class="intro"><b>Bold patterns. Sculptural furniture. Unexpected finishes.</b> Rooms with a point of view that still feel like homes. Yes, you can put your feet on it.</p>
+</section>
+<div class="rooms" id="rooms">
+  <nav class="room-index mono" aria-label="Rooms">
+    <a href="#living" data-room="living">01 Living</a>
+    <a href="#dining" data-room="dining">02 Dining</a>
+    <a href="#entry" data-room="entry">03 Entry</a>
+  </nav>
+  <section class="tour" id="living" data-room="living">
+    <div class="bignum" aria-hidden="true">01</div>
+    <div class="g">
+      <div>
+        <div class="mono">Room 01 · The tour</div>
+        <h2>The Lilac <i>Living Room</i></h2>
+        <p>Stripes up the walls, a checkerboard under your feet, and one very good velvet chair holding the whole thing together.</p>
+      </div>
+      <div class="big">
+        <img src="/assets/images/work/eklectic-studio/photo-24.webp" alt="The Lilac Living Room" width="1536" height="1024">
+        <span class="pin" style="left:78%;top:64%">1</span>
+        <span class="pin" style="left:14%;top:32%">2</span>
+        <span class="pin" style="left:58%;top:92%">3</span>
+      </div>
+      <div class="notes">
+        <div class="note"><b>1 · Cloud Velvet Armchair</b><small>Aubergine velvet. Swivels, so you never miss gossip.<br><span class="mono">$2,890</span></small></div>
+        <div class="note"><b>2 · Lilac stripe, hand-painted</b><small>Wall stripes at 180mm. Terrifying for about an hour.</small></div>
+        <div class="note"><b>3 · Checkerboard, ink + bone</b><small>Gloss floor. Brave. Worth it.</small></div>
+      </div>
+    </div>
+  </section>
+  <section class="tour" id="dining" data-room="dining">
+    <div class="bignum" aria-hidden="true">02</div>
+    <div class="g">
+      <div>
+        <div class="mono">Room 02 · The tour</div>
+        <h2>Dinner, <i>dressed</i></h2>
+        <p>An oxblood lacquer table, cream corduroy on chrome, and a checkerboard rug that refuses to whisper.</p>
+      </div>
+      <div class="big">
+        <img src="/assets/images/work/eklectic-studio/photo-25.webp" alt="The dining room with an oxblood lacquer table" width="1536" height="1024">
+        <span class="pin" style="left:62%;top:58%">1</span>
+        <span class="pin" style="left:30%;top:66%">2</span>
+        <span class="pin" style="left:48%;top:88%">3</span>
+      </div>
+      <div class="notes">
+        <div class="note"><b>1 · Totem Dining Table</b><small>Oxblood lacquer. Seats four, and steals the light.<br><span class="mono">$3,400</span></small></div>
+        <div class="note"><b>2 · Corduroy chrome chairs</b><small>Cream corduroy, a chrome frame, and nowhere to hide.</small></div>
+        <div class="note"><b>3 · Checkerboard rug</b><small>Blue and bone, under the table where it counts.</small></div>
+      </div>
+    </div>
+  </section>
+  <section class="tour" id="entry" data-room="entry">
+    <div class="bignum" aria-hidden="true">03</div>
+    <div class="g">
+      <div>
+        <div class="mono">Room 03 · The tour</div>
+        <h2>The <i>Entry</i></h2>
+        <p>A plum lacquer console, a mirror that refuses to be square, and a checkerboard that starts the argument at the door.</p>
+      </div>
+      <div class="big">
+        <img src="/assets/images/work/eklectic-studio/photo-26.webp" alt="The entry with a plum lacquer console and a wavy steel mirror" width="1536" height="1024">
+        <span class="pin" style="left:16%;top:28%">1</span>
+        <span class="pin" style="left:28%;top:68%">2</span>
+        <span class="pin" style="left:78%;top:78%">3</span>
+      </div>
+      <div class="notes">
+        <div class="note"><b>1 · Wave Mirror</b><small>Polished steel, wobbly on purpose.<br><span class="mono">$890</span></small></div>
+        <div class="note"><b>2 · Lacquer Console</b><small>Plum lacquer. Three pillars. A sculpture you can put keys on.<br><span class="mono">$2,450</span></small></div>
+        <div class="note"><b>3 · Terracotta checkerboard</b><small>Floor tiles in terracotta and bone. The hallway means it.</small></div>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="lib" id="pieces">
+  <div class="head">
+    <h2>The <i>material</i> library.</h2>
+    <div class="mono">Touch everything · Collingwood · Thu–Sun</div>
+  </div>
+  <div class="mats">
+    <div class="mat s1"><div><div class="chip"></div><h3>Lilac stripe</h3></div><div class="mono">Paint · Wall</div></div>
+    <div class="mat s2"><div><div class="chip"></div><h3>Aubergine velvet</h3></div><div class="mono">Upholstery</div></div>
+    <div class="mat s3"><div><div class="chip"></div><h3>Terracotta check</h3></div><div class="mono">Tile · Floor</div></div>
+    <div class="mat s4"><div><div class="chip"></div><h3>Oxblood lacquer</h3></div><div class="mono">Finish · Tables</div></div>
+    <div class="mat s5"><div><div class="chip"></div><h3>Brushed aluminium</h3></div><div class="mono">Metal · Trim</div></div>
+    <div class="mat s6"><div><div class="chip"></div><h3>Chartreuse resin</h3></div><div class="mono">Resin · Accent</div></div>
+  </div>
+  <div class="list">
+    <div class="row"><span class="mono">01</span><h3>Cloud Velvet Armchair</h3><span>Aubergine velvet · swivel</span><span class="mono">$2,890</span><button class="go mono" type="button">Enquire →</button></div>
+    <div class="row hot"><span class="mono">02</span><h3>Totem Dining Table</h3><span>Oxblood lacquer · seats four</span><span class="mono">$3,400</span><button class="go mono" type="button">Enquire →</button></div>
+    <div class="row"><span class="mono">03</span><h3>Wave Mirror</h3><span>Polished steel, wobbly on purpose</span><span class="mono">$890</span><button class="go mono" type="button">Enquire →</button></div>
+    <div class="row"><span class="mono">04</span><h3>Lacquer Console</h3><span>Plum lacquer · three pillars</span><span class="mono">$2,450</span><button class="go mono" type="button">Enquire →</button></div>
+  </div>
+  <p class="soon" id="enquire-note" aria-live="polite"></p>
+</section>
+<section class="book" id="book">
+  <h2>Book a <i>styling</i> call.</h2>
+  <p class="lede">Tell us the room. We’ll bring the point of view. Collingwood, Thursday to Sunday, or whenever the light is good.</p>
+  <form novalidate>
+    <label class="mono" for="call-name">Name</label>
+    <input id="call-name" name="name" type="text" autocomplete="off">
+    <label class="mono" for="call-email">Email</label>
+    <input id="call-email" name="email" type="email" autocomplete="off">
+    <label class="mono" for="call-room">Room</label>
+    <select id="call-room" name="room">
+      <option>The Lilac Living Room</option>
+      <option>Dinner, dressed</option>
+      <option>The Entry</option>
+      <option>The whole house</option>
+    </select>
+    <button class="mono" type="submit">Request a call</button>
+  </form>
+  <p class="soon" data-note aria-live="polite"></p>
+</section>
+</main>
+<footer class="foot">
+  <a href="#top"><img src="/assets/images/work/eklectic-studio/logo-peach.png" alt="Eklectic Studio" width="1400" height="372"></a>
+  <nav class="mono" aria-label="Footer">
+    <a href="#rooms">Rooms</a>
+    <a href="#pieces">Pieces</a>
+    <a href="#book">Book a styling call</a>
+  </nav>
+  <p class="base mono">© 2026 Eklectic Studio · Issue 01 · The Lilac Room</p>
+</footer>
+</div>
 <script>
 (() => {
-  let n = 0; const count = document.getElementById('cart-count');
-  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
-    n++; count.textContent = n; count.classList.add('bump'); setTimeout(() => count.classList.remove('bump'), 250);
-    b.classList.add('added'); const t = b.textContent; b.textContent = 'Added ✓'; setTimeout(() => { b.classList.remove('added'); b.textContent = t; }, 1400);
-  }));
-  const fb = document.querySelectorAll('.filters button');
-  fb.forEach(b => b.addEventListener('click', () => {
-    fb.forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.querySelectorAll('.product').forEach(p => { p.hidden = b.dataset.f !== 'all' && p.dataset.c !== b.dataset.f; });
-  }));
-  document.querySelectorAll('form[data-mock]').forEach(f => f.addEventListener('submit', e => {
-    e.preventDefault(); f.parentElement.querySelector('.note').textContent = 'Launching soon.';
-  }));
-  const els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
-  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .1 });
-  els.forEach(el => io.observe(el));
+  const enquire = document.getElementById("enquire-note");
+  document.querySelectorAll(".go").forEach((btn) => {
+    btn.addEventListener("click", () => { enquire.textContent = "Launching soon."; });
+  });
+  document.querySelectorAll("form").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const note = form.parentElement.querySelector("[data-note]");
+      if (note) note.textContent = "Launching soon.";
+    });
+  });
+  const links = [...document.querySelectorAll(".room-index a")];
+  const rooms = [...document.querySelectorAll(".tour")];
+  const mark = () => {
+    const line = window.scrollY + 120;
+    let current = rooms[0];
+    rooms.forEach((room) => { if (room.offsetTop <= line) current = room; });
+    links.forEach((link) => {
+      const on = link.dataset.room === current.id;
+      link.classList.toggle("on", on);
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  mark();
+  document.addEventListener("scroll", mark, { passive: true });
 })();
 </script>
 </body>
