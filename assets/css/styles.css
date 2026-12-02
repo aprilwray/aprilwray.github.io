@@ -1500,7 +1500,7 @@ section.ribbon-band { min-height: 0; padding: clamp(4rem, 8vw, 7rem) 0 clamp(4.5
   display: flex;
   gap: clamp(0.6rem, 1vw, 0.9rem);
   width: max-content;
-  animation: logo-run 70s linear infinite;
+  animation: logo-run 32s linear infinite;
 }
 .logo-ribbon:hover .logo-track { animation-play-state: paused; }
 .logo-track li { flex: 0 0 auto; }
@@ -1568,3 +1568,23 @@ section.ribbon-band { min-height: 0; padding: clamp(4rem, 8vw, 7rem) 0 clamp(4.5
 @media (max-width: 420px) {
   .section-head h2, .page-title { font-size: clamp(2.3rem, 13vw, 3.2rem); }
 }
+
+/* ===== Selected work grid: red accents ===== */
+.hx-gridhead { border-top: 3px solid #f33a24; padding-top: 0.7rem; }
+.hx-gridhead .kicker::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.55em; background: #f33a24; vertical-align: 0.02em; }
+.hx-count { color: #f33a24; }
+.hx-gridhead a { text-decoration-color: #f33a24; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.hx-gridhead a:hover { color: #f33a24; }
+.hx-cap { display: grid; grid-template-columns: auto 1fr; column-gap: 0.6rem; row-gap: 0.18rem; align-items: baseline; justify-content: start; }
+.hx-num { grid-row: 1 / span 2; font-style: normal; font-family: var(--display); font-size: 0.8rem; color: #f33a24; letter-spacing: 0; }
+.hx-cap b { grid-column: 2; }
+.hx-cap .hx-type { grid-column: 2; text-align: left; color: var(--muted); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.1em; }
+.hx-card-img::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #f33a24; transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.hx-card:hover .hx-card-img::after, .hx-card:focus-visible .hx-card-img::after { transform: scaleX(1); }
+.hx-card:hover .hx-cap b { color: #f33a24; text-decoration: none; }
+@media (max-width: 720px) {
+  .hx-num { font-size: 0.7rem; }
+  .hx-cap b { font-size: 0.74rem; }
+  .hx-cap .hx-type { font-size: 0.58rem; letter-spacing: 0.08em; }
+}
+@media (max-width: 720px) { .logo-track { animation-duration: 22s; } }

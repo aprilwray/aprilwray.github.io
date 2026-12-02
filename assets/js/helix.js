@@ -174,36 +174,54 @@
       foot.style.top = px(blockBottom + Math.max(18, f * 0.22));
     }
 
-    // grid of six
+    // project grid: captions are measured, so long names that wrap never overlap the next row
     var cols = mobile ? 2 : (cards.length > 6 ? 4 : 3);
     var gx = mobile ? 12 : Math.round(g * 0.6);
-    var gy = mobile ? 18 : Math.round(g * 0.75);
-    var capRow = mobile ? 34 : 40;
-    var headH = gridHead ? gridHead.offsetHeight + (mobile ? 10 : 16) : 0;
+    var gy = mobile ? 14 : Math.round(g * 0.6);
+    var headH = gridHead ? gridHead.offsetHeight + (mobile ? 12 : 18) : 0;
     L.cols = cols;
+    var rows = Math.ceil(cards.length / cols);
     var maxW = Math.min(W - 2 * g, 1440);
+    var room = H - navH - 2 * g;
+    function sizeCards() {
+      cards.forEach(function (c) {
+        var img = c.querySelector(".hx-card-img");
+        img.style.width = px(L.tw);
+        img.style.height = px(L.th);
+        c.style.width = px(L.tw);
+      });
+    }
+    function capHeights() {
+      var hs = [];
+      for (var r = 0; r < rows; r++) hs.push(0);
+      cards.forEach(function (c, i) {
+        var cap = c.querySelector(".hx-cap");
+        var r = Math.floor(i / cols);
+        hs[r] = Math.max(hs[r], cap.offsetHeight + 4);
+      });
+      return hs;
+    }
+    function sum(a) { return a.reduce(function (t, v) { return t + v; }, 0); }
     L.tw = (maxW - (cols - 1) * gx) / cols;
     L.th = L.tw / 1.5;
-    var rows = Math.ceil(cards.length / cols);
-    L.gridH = headH + rows * (L.th + capRow) + (rows - 1) * gy;
-    // shrink tiles if six don't fit under the header
-    var room = H - navH - 2 * g;
-    if (L.gridH > room) {
-      var k2 = (room - headH - (rows - 1) * gy - rows * capRow) / (rows * L.th);
-      L.tw *= k2; L.th *= k2;
-      L.gridH = room;
+    // shrink a little to fit one screen, but never below this; a taller grid scrolls up instead
+    var minTw = L.tw * (mobile ? 0.86 : 0.72);
+    var caps = [];
+    for (var pass = 0; pass < 3; pass++) {
+      sizeCards();
+      caps = capHeights();
+      L.gridH = headH + rows * L.th + sum(caps) + (rows - 1) * gy;
+      if (L.gridH <= room + 1 || L.tw <= minTw + 0.5) break;
+      var k2 = (room - headH - (rows - 1) * gy - sum(caps)) / (rows * L.th);
+      L.tw = Math.max(minTw, L.tw * k2); L.th = L.tw / 1.5;
     }
     L.gx0 = (W - (cols * L.tw + (cols - 1) * gx)) / 2;
     L.top = navH + g;
     L.headH = headH;
+    var rowY = [headH];
+    for (var r2 = 1; r2 < rows; r2++) rowY.push(rowY[r2 - 1] + L.th + caps[r2 - 1] + gy);
     L.slot = cards.map(function (_, i) {
-      return { x: L.gx0 + (i % cols) * (L.tw + gx), y: headH + Math.floor(i / cols) * (L.th + capRow + gy) };
-    });
-    cards.forEach(function (c) {
-      var img = c.querySelector(".hx-card-img");
-      img.style.width = px(L.tw);
-      img.style.height = px(L.th);
-      c.style.width = px(L.tw);
+      return { x: L.gx0 + (i % cols) * (L.tw + gx), y: rowY[Math.floor(i / cols)] };
     });
     if (gridHead) {
       gridHead.style.left = px(L.gx0);
@@ -270,7 +288,7 @@
     var gs = easeInOut(seg(p, PHASE.gridScroll[0], PHASE.gridScroll[1]));
     var avail = H - L.top - L.g;
     var landY = Math.max(L.top, H * 0.4 - L.headH);
-    var endY = L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : L.top;
+    var endY = L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : H - L.g - L.gridH;
     var baseY = landY + (endY - landY) * gs;
     if (gridHead) {
       var hT = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : seg(p, PHASE.grid[0] + 0.04, PHASE.grid[1] + 0.04);
