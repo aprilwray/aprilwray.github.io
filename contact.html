@@ -57,13 +57,15 @@
     <div>
       <h2 class="form-title">Send a note</h2>
       <p class="form-intro">Who you are, what you’d like help with, and when you’d like to start if you know. A few lines are plenty. A slightly chaotic paragraph works too.</p>
-      <form class="enquiry" id="enquiry" action="https://formsubmit.co/aprilwray09@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New enquiry from aprilwray.github.io">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://aprilwray.github.io/contact-thanks.html">
+      <form class="enquiry" id="enquiry" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Web3Forms access key: it is public by design and only lets this form email April. -->
+        <input type="hidden" name="access_key" value="9a9c9dee-21dd-4012-a3ca-527d1f0b122f">
+        <input type="hidden" name="subject" value="New enquiry from aprilwray.github.io">
+        <input type="hidden" name="from_name" value="April Wray portfolio">
+        <input type="hidden" name="redirect" value="https://aprilwray.github.io/contact-thanks.html">
         <p class="hp" aria-hidden="true">
           <label for="hp-field">Leave this empty</label>
-          <input id="hp-field" type="text" name="_honey" tabindex="-1" autocomplete="off">
+          <input id="hp-field" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
         </p>
         <div class="field">
           <label for="enquiry-name">Name</label>
@@ -92,7 +94,7 @@
         </div>
         <button class="hero-btn" type="submit">Send</button>
       </form>
-      <p class="form-note">This sends to aprilwray09@gmail.com. A short spam check runs, then you’ll see a thank-you page.</p>
+      <p class="form-note">This goes straight to my inbox. You’ll see a thank-you page once it’s sent.</p>
     </div>
     <dl class="facts">
       <div><dt>Email</dt><dd><a href="mailto:aprilwray09@gmail.com">aprilwray09@gmail.com</a></dd></div>
