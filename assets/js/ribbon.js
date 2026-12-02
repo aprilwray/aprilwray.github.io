@@ -21,7 +21,7 @@
     var span = view + rect.height;
     var passed = view - rect.top;
     var progress = clamp(passed / span);
-    var along = (progress - 0.5) * 28;
+    var along = (progress - 0.5) * 36;
     var rise = (0.5 - progress) * 16;
     var turn = -10 + progress * 22;
     mover.style.transform =
