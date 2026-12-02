@@ -43,8 +43,6 @@
   .btn:hover { transform: translateY(-2px); background: var(--accent); color: var(--ink); }
   .btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
   .btn.ghost:hover { background: var(--on-deep); color: var(--deep); }
-  .concept { background: var(--deep); color: var(--on-deep); font-size: .82rem; text-align: center; padding: .55rem 1rem; }
-  .concept a { font-weight: 700; }
   .announce { text-align: center; font-size: .8rem; padding: .55rem 1rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
   header.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
@@ -170,7 +168,6 @@
 </style>
 </head>
 <body>
-<p class="concept">Heir After is a concept brand by April Wray. Nothing here is for sale. <a href="/work/heir-after.html">See the case study ↗</a></p>
 <p class="announce">The Inheritance Edit</p>
 <header class="nav"><div class="wrap nav-inner">
   <a class="nav-logo" href="#top" aria-label="Heir After home"><img src="/assets/images/work/heir-after/logo-ink.png" alt="Heir After" width="1400" height="224"></a>
@@ -187,11 +184,11 @@
 </main>
 <footer><div class="wrap">
   <div class="foot">
-    <div><img src="/assets/images/work/heir-after/logo-ivory.png" alt="Heir After" width="1400" height="224"><p>Heirloom jewellery, made to be passed on.<br>A concept brand designed by <a href="/" style="text-decoration:underline">April Wray</a>.</p></div>
+    <div><img src="/assets/images/work/heir-after/logo-ivory.png" alt="Heir After" width="1400" height="224"><p>Heirloom jewellery, made to be passed on.</p></div>
     <div><h3>Shop</h3><ul><li><a href="#shop">All pieces</a></li><li><a href="#story">The keeper&#x27;s box</a></li></ul></div>
     <div><h3>Heir After</h3><ul><li><a href="#visit">Appointments</a></li><li><a href="/work/heir-after.html">Case study</a></li><li><a href="/work/">More work by April</a></li></ul></div>
   </div>
-  <div class="base"><p>© 2026 Heir After (concept)</p><p>Brand, site and art direction by April Wray</p></div>
+  <div class="base"><p>© 2026 Heir After</p><p>Brand, site and art direction by April Wray</p></div>
 </div></footer>
 <script>
 (() => {
@@ -206,7 +203,7 @@
     document.querySelectorAll('.product').forEach(p => { p.hidden = b.dataset.f !== 'all' && p.dataset.c !== b.dataset.f; });
   }));
   document.querySelectorAll('form[data-mock]').forEach(f => f.addEventListener('submit', e => {
-    e.preventDefault(); f.parentElement.querySelector('.note').textContent = 'Thank you. This is a concept site, so nothing was sent.';
+    e.preventDefault(); f.parentElement.querySelector('.note').textContent = 'Launching soon.';
   }));
   const els = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
