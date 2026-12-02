@@ -175,7 +175,7 @@
     }
 
     // grid of six
-    var cols = mobile ? 2 : 3;
+    var cols = mobile ? 2 : (cards.length > 6 ? 4 : 3);
     var gx = mobile ? 12 : Math.round(g * 0.6);
     var gy = mobile ? 18 : Math.round(g * 0.75);
     var capRow = mobile ? 34 : 40;
