@@ -36,8 +36,6 @@
   .btn.ghost:hover { background: var(--plum); color: var(--cream); }
   :focus-visible { outline: 3px solid var(--lav-deep); outline-offset: 3px; }
 
-  .concept { background: var(--plum); color: var(--cream); font-size: .85rem; text-align: center; padding: .55rem 1rem; }
-  .concept a { color: var(--cream); font-weight: 700; }
   .promo { background: var(--orange); color: var(--cream-soft); overflow: hidden; white-space: nowrap; font-family: var(--round); padding: .5rem 0; }
   .promo-track { display: inline-flex; gap: 3rem; animation: slide 28s linear infinite; padding-left: 3rem; }
   @keyframes slide { to { transform: translateX(-50%); } }
@@ -151,7 +149,6 @@
 </style>
 </head>
 <body>
-<p class="concept">Moosh is a concept brand by April Wray. Nothing here is for sale (yet). <a href="/work/moosh.html">See the case study ↗</a></p>
 <div class="promo" aria-hidden="true"><div class="promo-track">
   <span>10% off your first box with HELLOMOOSH</span><span>Free shipping over $80</span><span>Made for cats and dogs</span><span>Squish tested, pet approved</span>
   <span>10% off your first box with HELLOMOOSH</span><span>Free shipping over $80</span><span>Made for cats and dogs</span><span>Squish tested, pet approved</span>
@@ -275,11 +272,11 @@
 
 <footer>
   <div class="wrap foot">
-    <div><img src="/assets/images/work/moosh/logo-cream.png" alt="moosh" width="1200" height="400"><p>Soft goods for good pets.<br>A concept brand designed by <a href="/" style="text-decoration:underline">April Wray</a>.</p></div>
+    <div><img src="/assets/images/work/moosh/logo-cream.png" alt="moosh" width="1200" height="400"><p>Soft goods for good pets.</p></div>
     <div><h3>Shop</h3><ul><li><a href="#shop">Walk</a></li><li><a href="#shop">Eat</a></li><li><a href="#shop">Play</a></li><li><a href="#box">Starter box</a></li></ul></div>
     <div><h3>Moosh</h3><ul><li><a href="#why">Why Moosh</a></li><li><a href="#social">Socials</a></li><li><a href="/work/moosh.html">Case study</a></li></ul></div>
   </div>
-  <div class="wrap base"><p>© 2026 Moosh (concept)</p><p>Brand, site, socials and reel by April Wray</p></div>
+  <div class="wrap base"><p>© 2026 Moosh</p><p>Brand, site, socials and reel by April Wray</p></div>
 </footer>
 
 <script>
@@ -295,7 +292,7 @@
     document.querySelectorAll('.product').forEach(p => { p.hidden = b.dataset.f !== 'all' && p.dataset.c !== b.dataset.f; });
   }));
   document.getElementById('news').addEventListener('submit', e => {
-    e.preventDefault(); document.getElementById('note').textContent = 'Thanks! This is a concept site, so nothing was sent. 🐾';
+    e.preventDefault(); document.getElementById('note').textContent = 'Launching soon.';
   });
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 }) : null;
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
