@@ -1590,7 +1590,7 @@ section.ribbon-band { min-height: 0; padding: clamp(4rem, 8vw, 7rem) 0 clamp(4.5
 }
 @media (max-width: 720px) { .logo-track { animation-duration: 22s; } }
 
-/* ===== Sites I've built: first screen of the homepage ===== */
+/* ===== Sites I've built, directly under the moving reel ===== */
 
 .sites {
   padding: 0.85rem 0 0.4rem;
@@ -1766,14 +1766,6 @@ section.ribbon-band { min-height: 0; padding: clamp(4rem, 8vw, 7rem) 0 clamp(4.5
   margin-top: 1.35rem;
 }
 
-@media (min-width: 900px) {
-  .site-row:first-child {
-    min-height: calc(100svh - 9rem);
-    display: flex;
-    align-items: center;
-  }
-}
-
 @media (max-width: 899px) {
   .sites-top { flex-direction: column; align-items: flex-start; margin-bottom: 0.2rem; }
   .site-row { padding: 1.35rem 0 1.7rem; }
@@ -1786,13 +1778,6 @@ section.ribbon-band { min-height: 0; padding: clamp(4rem, 8vw, 7rem) 0 clamp(4.5
   .site-phone { width: 42%; border-radius: 1.15rem; padding: 6px; }
   .site-phone-screen { border-radius: 0.9rem; }
   .site-copy h3 { font-size: clamp(2.35rem, 12vw, 3.3rem); }
-  .highlights .section-head h2 { max-width: none; }
-}
-
-.highlights .section-head h2 {
-  font-size: clamp(1.85rem, 4.4vw, 3.2rem);
-  max-width: 14ch;
-  line-height: 0.92;
 }
 
 @media (prefers-reduced-motion: no-preference) {
