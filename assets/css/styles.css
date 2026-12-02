@@ -1500,7 +1500,7 @@ section.ribbon-band { min-height: 0; padding: clamp(4rem, 8vw, 7rem) 0 clamp(4.5
   display: flex;
   gap: clamp(0.6rem, 1vw, 0.9rem);
   width: max-content;
-  animation: logo-run 70s linear infinite;
+  animation: logo-run 32s linear infinite;
 }
 .logo-ribbon:hover .logo-track { animation-play-state: paused; }
 .logo-track li { flex: 0 0 auto; }
@@ -1587,3 +1587,4 @@ section.ribbon-band { min-height: 0; padding: clamp(4rem, 8vw, 7rem) 0 clamp(4.5
   .hx-cap b { font-size: 0.74rem; }
   .hx-cap .hx-type { font-size: 0.58rem; letter-spacing: 0.08em; }
 }
+@media (max-width: 720px) { .logo-track { animation-duration: 22s; } }
