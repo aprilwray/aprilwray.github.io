@@ -44,7 +44,7 @@
 
   header.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--cream) 92%, transparent); backdrop-filter: blur(10px); }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; }
-  .nav-logo img { height: 40px; width: auto; }
+  .nav-logo img { height: clamp(44px, 5vw, 64px); width: auto; display: block; }
   .nav-links { display: flex; gap: 1.6rem; font-family: var(--round); }
   .nav-links a { text-decoration: none; }
   .nav-links a:hover { color: var(--orange); }
@@ -59,9 +59,7 @@
   .hero p.lede { font-size: 1.2rem; max-width: 30ch; margin: 1.4rem 0 2rem; color: var(--plum-soft); }
   .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
   .hero-media { position: relative; }
-  .hero-media img { border-radius: 48px; aspect-ratio: 1/1; max-height: 78vh; object-fit: cover; object-position: 50% 70%; width: 100%; }
-  .sticker { position: absolute; left: -26px; bottom: 40px; width: 140px; height: 140px; border-radius: 50%; background: var(--lav); color: var(--cream-soft); display: grid; place-items: center; text-align: center; font-family: var(--round); font-size: 1.1rem; line-height: 1.1; transform: rotate(-12deg); animation: wobble 6s ease-in-out infinite; }
-  @keyframes wobble { 50% { transform: rotate(8deg) scale(1.05); } }
+  .hero-media img { border-radius: 40px; aspect-ratio: 1169/1136; object-fit: cover; width: 100%; }
   .squig { position: absolute; pointer-events: none; }
 
   section { padding: 5rem 0; }
@@ -144,8 +142,7 @@
   }
   @media (max-width: 560px) {
     .products, .values { grid-template-columns: 1fr; }
-    .sticker { left: 10px; width: 110px; height: 110px; font-size: .95rem; }
-    section { padding: 3.5rem 0; }
+      section { padding: 3.5rem 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -172,7 +169,6 @@
 
 <main id="top">
   <section class="hero" style="padding:0">
-    <svg class="squig" viewBox="0 0 400 300" style="right:-60px;top:-30px;width:420px" aria-hidden="true"><path d="M20 260 C 120 260, 80 120, 180 120 S 260 260, 360 120 S 300 20, 390 10" fill="none" stroke="#8f91e2" stroke-width="34" stroke-linecap="round"/></svg>
     <div class="wrap hero-grid">
       <div class="reveal">
         <p class="eyebrow">soft goods for good pets</p>
@@ -181,8 +177,7 @@
         <div class="hero-actions"><a class="btn" href="#shop">Shop the range →</a><a class="btn ghost" href="#box">Build a starter box</a></div>
       </div>
       <div class="hero-media reveal">
-        <img src="/assets/images/work/moosh/portrait.webp" alt="A black and white cat in a lavender Moosh harness lounging on an orange pouf." width="1229" height="1536">
-        <div class="sticker">new<br>Cloud<br>Harness</div>
+        <img src="/assets/images/work/moosh/hero-cat.webp" alt="A black and white cat in a lavender Moosh harness lounging on an orange pouf." width="1169" height="1136">
       </div>
     </div>
   </section>
