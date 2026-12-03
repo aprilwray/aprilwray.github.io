@@ -521,6 +521,16 @@ button, input, select { font: inherit; color: inherit; }
   .foot nav { justify-content: flex-start; }
 }
 
+@media (max-width: 860px) {
+  /* phones: both cover photos the same width, captions on one line, no stamp over the copy */
+  .cover .img1, .cover .img2 { width: 100%; margin: 20px 0 0; }
+  .cover .img2 img { border: 0; aspect-ratio: 4 / 3; }
+  .cap { font-size: 0.62rem; letter-spacing: 0.06em; }
+  .cap span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cap span:last-child { flex: none; }
+  .stamp { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
