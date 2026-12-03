@@ -37,9 +37,9 @@
   function px(v) { return v.toFixed(2) + "px"; }
 
   var PHASE = {
-    chrome: [0, 0.07], split: [0.08, 0.36], helix: [0.02, 0.62],
-    grid: [0.53, 0.63], gridStagger: 0.026, gridScroll: [0.8, 1],
-    calmOut: [0.04, 0.2], calmIn: [0.42, 0.58]
+    chrome: [0, 0.07], split: [0.08, 0.34], helix: [0.02, 0.5],
+    grid: [0.4, 0.5], gridStagger: 0.018, gridScroll: [0.62, 0.86],
+    calmOut: [0.04, 0.2], calmIn: [0.35, 0.5]
   };
   var HELIX = { perTurn: 7, slices: 4, pitch: 1.3, tiltZ: -11, tiltX: -7 };
   var S = HELIX.slices;

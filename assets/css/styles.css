@@ -1403,7 +1403,7 @@ button.hero-btn {
 
 /* ===== Hero: helix ribbon, laid out like the business card ===== */
 
-.hx { position: relative; height: calc(100svh * 5); margin-top: -4.5rem; background: var(--paper); isolation: isolate; }
+.hx { position: relative; height: calc(100svh * 4); margin-top: -4.5rem; background: var(--paper); isolation: isolate; }
 .hx-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .hx-view { position: absolute; inset: 0; perspective-origin: 50% 50%; }
 .hx-scene { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
@@ -1456,7 +1456,7 @@ html:not(.js) .hx-card-img { aspect-ratio: 3 / 2; }
 html:not(.js) .hx-cap { opacity: 1; }
 
 @media (max-width: 720px) {
-  .hx { height: calc(100svh * 4.2); }
+  .hx { height: calc(100svh * 3.2); }
   .hx-foot { flex-direction: column; align-items: flex-start; gap: 0.45rem; }
   .hx-loc::before { content: none; }
   .hx-cap { flex-direction: column; gap: 0.2rem; font-size: 0.64rem; }
