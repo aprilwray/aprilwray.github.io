@@ -14,288 +14,395 @@
 <meta property="og:image" content="https://aprilwray.github.io/assets/images/work/moosh/wide.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F15904'/%3E%3Ccircle cx='32' cy='36' r='11' fill='%23FDE7CA'/%3E%3Ccircle cx='18' cy='22' r='6' fill='%23FDE7CA'/%3E%3Ccircle cx='32' cy='16' r='6' fill='%23FDE7CA'/%3E%3Ccircle cx='46' cy='22' r='6' fill='%23FDE7CA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --orange: #f15904; --orange-deep: #c94400; --cream: #fde7ca; --cream-soft: #fff6ea;
-    --lav: #8f91e2; --lav-deep: #5f61c4; --plum: #2a2140; --plum-soft: #5a4a6e;
-    --round: ui-rounded, "Arial Rounded MT Bold", "Nunito", "Quicksand", "Segoe UI", system-ui, sans-serif;
-    --body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
-    --r: 28px;
+    --lav: #8f91e2; --plum: #2a2140; --plum-soft: #5a4a6e; --butter: #ffd45c; --peg: #e8d2bc;
+    --round: "Fredoka", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--cream); color: var(--plum); font-family: var(--body); font-size: 17px; line-height: 1.55; }
-  img, video { max-width: 100%; display: block; }
+  body { margin: 0; background: var(--cream); color: var(--plum); font-family: var(--body); font-size: 17px; line-height: 1.55; overflow-x: hidden; }
+  img, video { max-width: 100%; height: auto; display: block; }
+  main { overflow-x: clip; }
   a { color: inherit; }
-  h1, h2, h3 { font-family: var(--round); font-weight: 700; line-height: 1.02; margin: 0; letter-spacing: -0.01em; }
+  h1, h2, h3 { font-family: var(--round); font-weight: 700; margin: 0; line-height: 1; letter-spacing: -0.01em; }
   p { margin: 0; }
-  .wrap { width: min(1240px, 100% - 32px); margin-inline: auto; }
-  .btn { display: inline-flex; align-items: center; gap: .5em; padding: .95em 1.6em; border-radius: 999px; background: var(--orange); color: var(--cream-soft); font-family: var(--round); font-size: 1.05rem; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s cubic-bezier(.3,1.6,.5,1), background .2s; }
-  .btn:hover { transform: translateY(-3px) rotate(-1deg); background: var(--orange-deep); }
-  .btn.ghost { background: transparent; color: var(--plum); box-shadow: inset 0 0 0 2px var(--plum); }
-  .btn.ghost:hover { background: var(--plum); color: var(--cream); }
-  :focus-visible { outline: 3px solid var(--lav-deep); outline-offset: 3px; }
+  .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+  .eyebrow { font-family: var(--round); font-weight: 600; font-size: 1.05rem; color: var(--orange-deep); margin-bottom: .6rem; }
+  :focus-visible { outline: 3px solid var(--lav); outline-offset: 3px; }
 
-  .promo { background: var(--orange); color: var(--cream-soft); overflow: hidden; white-space: nowrap; font-family: var(--round); padding: .5rem 0; }
-  .promo-track { display: inline-flex; gap: 3rem; animation: slide 28s linear infinite; padding-left: 3rem; }
-  @keyframes slide { to { transform: translateX(-50%); } }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 54px; padding: 0 1.6em; border: 2.5px solid var(--plum); border-radius: 999px; background: var(--orange); color: var(--cream-soft); font-family: var(--round); font-weight: 600; font-size: 1.1rem; text-decoration: none; box-shadow: 4px 4px 0 var(--plum); cursor: pointer; transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--plum); color: var(--cream-soft); }
+  .btn.light { background: var(--cream-soft); color: var(--plum); }
+  .btn.light:hover { color: var(--plum); }
+  .wob { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  .wob:hover { transform: rotate(-2deg) translateY(-4px) !important; }
+  @keyframes bob { 50% { transform: translateY(-7px) rotate(-2deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes drift { to { transform: translateX(-50%); } }
 
-  header.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--cream) 92%, transparent); backdrop-filter: blur(10px); }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; }
-  .nav-logo img { height: clamp(44px, 5vw, 64px); width: auto; display: block; }
-  .nav-links { display: flex; gap: 1.6rem; font-family: var(--round); }
-  .nav-links a { text-decoration: none; }
-  .nav-links a:hover { color: var(--orange); }
-  .cart { display: inline-flex; align-items: center; gap: .45rem; background: var(--plum); color: var(--cream); border-radius: 999px; padding: .5rem 1rem; font-family: var(--round); border: 0; cursor: pointer; }
-  .cart b { background: var(--orange); color: var(--cream-soft); border-radius: 999px; min-width: 1.6em; padding: 0 .4em; text-align: center; transition: transform .3s cubic-bezier(.3,1.8,.5,1); }
-  .cart b.bump { transform: scale(1.5); }
+  .ticker { background: var(--plum); color: var(--cream); overflow: hidden; white-space: nowrap; padding: 10px 0; font-family: var(--round); font-weight: 600; font-size: 15px; }
+  .ticker div { display: inline-flex; gap: 40px; padding-left: 40px; animation: drift 30s linear infinite; }
+  .ticker .o { color: var(--orange); } .ticker .l { color: var(--lav); }
 
-  .hero { position: relative; overflow: hidden; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 2rem; padding: 3rem 0 4rem; }
-  .hero h1 { font-size: clamp(3rem, 7.5vw, 6.6rem); }
-  .hero h1 em { font-style: normal; color: var(--orange); }
-  .hero p.lede { font-size: 1.2rem; max-width: 30ch; margin: 1.4rem 0 2rem; color: var(--plum-soft); }
-  .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
-  .hero-media { position: relative; }
-  .hero-media img { border-radius: 40px; aspect-ratio: 1169/1136; object-fit: cover; width: 100%; }
-  .squig { position: absolute; pointer-events: none; }
+  header.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--cream) 94%, transparent); backdrop-filter: blur(8px); }
+  .nav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; }
+  .nav-logo img { height: clamp(40px, 5vw, 56px); width: auto; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .nav-links a { display: inline-block; padding: 9px 17px; border-radius: 999px; background: var(--cream-soft); text-decoration: none; font-family: var(--round); font-weight: 600; }
+  .nav-links a:nth-child(1) { transform: rotate(-2deg); }
+  .nav-links a:nth-child(2) { transform: rotate(1.5deg); background: var(--lav); color: var(--cream-soft); }
+  .nav-links a:nth-child(3) { transform: rotate(-1deg); }
+  .bowl { min-height: 48px; padding: 0 16px; font-size: 1rem; }
+  .bowl b { background: var(--cream-soft); color: var(--plum); border-radius: 999px; padding: 0 9px; font-size: .9rem; transition: transform .3s cubic-bezier(.3, 1.8, .5, 1); }
+  .bowl b.bump { transform: scale(1.45); }
 
-  section { padding: 5rem 0; }
-  .head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
-  .head h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
-  .eyebrow { font-family: var(--round); color: var(--orange); text-transform: lowercase; font-size: 1.05rem; margin-bottom: .4rem; }
+  /* hero */
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 28px 0 80px; }
+  .hero-copy { flex: 1 1 440px; min-width: 0; }
+  .tagline { display: inline-block; padding: 6px 14px; border: 2px dashed var(--orange); border-radius: 999px; font-family: var(--round); font-weight: 600; color: var(--orange-deep); transform: rotate(-2deg); margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(3.2rem, 7vw, 6.2rem); line-height: .95; letter-spacing: -0.02em; }
+  .squig { position: relative; display: inline-block; color: var(--orange); }
+  .squig svg { position: absolute; left: 0; bottom: -12px; width: 100%; height: 20px; }
+  .hero .lede { margin: 30px 0 32px; max-width: 30rem; font-size: 1.15rem; color: var(--plum-soft); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .tested { margin-top: 28px; display: flex; align-items: center; gap: 10px; color: var(--plum-soft); font-size: .95rem; }
 
-  .filters { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .filters button { font-family: var(--round); border: 2px solid var(--plum); background: transparent; color: var(--plum); padding: .45rem 1rem; border-radius: 999px; cursor: pointer; }
-  .filters button[aria-pressed="true"] { background: var(--plum); color: var(--cream); }
-  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
-  .product { background: var(--cream-soft); border-radius: var(--r); padding: .8rem .8rem 1.2rem; transition: transform .3s cubic-bezier(.3,1.5,.5,1); }
-  .product:hover { transform: translateY(-6px) rotate(-.6deg); }
-  .product .ph { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 1; }
-  .product .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-  .product:hover .ph img { transform: scale(1.06); }
-  .tag { position: absolute; top: 12px; left: 12px; background: var(--orange); color: var(--cream-soft); font-family: var(--round); font-size: .85rem; padding: .25rem .7rem; border-radius: 999px; }
-  .product-row { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin: 1rem .4rem .2rem; }
-  .product h3 { font-size: 1.35rem; }
-  .price { font-family: var(--round); color: var(--orange); font-size: 1.25rem; }
-  .product p { margin: 0 .4rem 1rem; color: var(--plum-soft); font-size: .95rem; }
-  .add { margin-left: .4rem; font-family: var(--round); background: var(--lav); color: var(--cream-soft); border: 0; border-radius: 999px; padding: .6rem 1.1rem; cursor: pointer; transition: background .2s; }
-  .add:hover { background: var(--lav-deep); }
-  .add.added { background: var(--orange); }
-  .product[hidden] { display: none; }
+  .hero-art { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; position: relative; }
+  .bubble { position: relative; z-index: 3; margin: 0 0 22px 6%; padding: 14px 22px; background: var(--cream-soft); border: 2.5px solid var(--plum); border-radius: 26px; box-shadow: 4px 4px 0 var(--plum); font-family: var(--round); font-weight: 600; font-size: 1.15rem; line-height: 1.2; animation: bob 4s ease-in-out infinite; }
+  .bubble::after { content: ""; position: absolute; left: 46px; bottom: -14px; width: 22px; height: 22px; background: var(--cream-soft); border-right: 2.5px solid var(--plum); border-bottom: 2.5px solid var(--plum); transform: rotate(45deg); }
+  .cat { position: relative; width: 100%; max-width: 520px; align-self: flex-end; }
+  .cat::before { content: ""; position: absolute; right: -36px; top: -28px; width: 62%; aspect-ratio: 1; border-radius: 50% 42% 55% 45%; background: var(--lav); opacity: .35; }
+  .cat img { position: relative; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 40%; border-radius: 58% 42% 52% 48% / 48% 56% 44% 52%; border: 6px solid var(--cream-soft); box-shadow: 10px 12px 0 var(--plum); }
+  .seal { position: absolute; right: -8px; bottom: -14px; width: 124px; height: 124px; z-index: 2; }
+  .seal svg.ring { width: 100%; height: 100%; animation: spin 30s linear infinite; }
+  .seal .paw { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; }
 
-  .box { background: var(--orange); color: var(--cream-soft); border-radius: 56px; overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr; }
-  .box img { width: 100%; height: 100%; object-fit: cover; }
-  .box-copy { padding: clamp(2rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; }
-  .box-copy h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
-  .box-copy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
-  .box-copy li::before { content: "●"; color: var(--cream); margin-right: .6rem; font-size: .7em; vertical-align: middle; }
-  .box .btn { background: var(--cream); color: var(--plum); align-self: start; }
+  .wave { display: block; width: 100%; height: 56px; }
+  .wave.flip { transform: scaleY(-1); }
 
-  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
-  .value { border-radius: var(--r); padding: 2rem; }
-  .value:nth-child(1) { background: var(--lav); color: var(--cream-soft); }
-  .value:nth-child(2) { background: var(--plum); color: var(--cream); }
-  .value:nth-child(3) { background: var(--cream-soft); }
-  .value h3 { font-size: 1.7rem; margin-bottom: .6rem; }
+  /* vibe quiz */
+  .vibe { background: var(--lav); color: var(--cream-soft); padding: 36px 0 76px; }
+  .vibe .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .vibe .q { flex: 1 1 420px; min-width: 0; }
+  .vibe .eyebrow { color: var(--plum); }
+  .vibe h2 { font-size: clamp(2.4rem, 4.6vw, 4rem); margin-bottom: 24px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip { min-height: 48px; padding: 0 20px; border: 2.5px solid var(--plum); border-radius: 999px; background: var(--cream-soft); color: var(--plum); font-family: var(--round); font-weight: 600; font-size: 1.05rem; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--plum); color: var(--cream-soft); box-shadow: 3px 3px 0 var(--orange); }
+  .rec { flex: 1 1 340px; min-width: 0; max-width: 440px; background: var(--cream-soft); color: var(--plum); border: 3px solid var(--plum); border-radius: 32px; padding: 20px; box-shadow: 8px 8px 0 var(--plum); transform: rotate(1.5deg); }
+  .rec img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; }
+  .rec .verdict { margin: 16px 0 4px; font-family: var(--round); font-weight: 600; color: var(--orange-deep); font-size: .95rem; }
+  .rec .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .rec h3 { font-size: 1.8rem; }
+  .rec .price { font-family: var(--round); font-weight: 700; font-size: 1.5rem; color: var(--orange); }
+  .rec .line { margin: 8px 0 18px; color: var(--plum-soft); }
 
-  .reel-band { background: var(--plum); color: var(--cream); border-radius: 56px; padding: clamp(2rem, 5vw, 4rem); display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
-  .reel-band h2 { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 1rem; }
-  .reel-band p { color: #d7cdf0; max-width: 40ch; }
-  .phone { width: min(300px, 70vw); border-radius: 40px; padding: 10px; background: #000; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
-  .phone video { border-radius: 30px; aspect-ratio: 9/16; width: 100%; object-fit: cover; }
+  /* squad */
+  section.squad { padding: 56px 0 80px; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 36px; }
+  .head h2 { font-size: clamp(2.4rem, 4.6vw, 4rem); }
+  .head p.note { max-width: 22rem; color: var(--plum-soft); }
+  .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 30px; }
+  .product { background: var(--cream-soft); border: 2.5px solid var(--plum); border-radius: 34px; padding: 16px 16px 18px; box-shadow: 6px 6px 0 var(--plum); }
+  .product:nth-child(4n+1) { transform: rotate(-1.5deg); }
+  .product:nth-child(4n+2) { transform: rotate(1.2deg); }
+  .product:nth-child(4n+3) { transform: rotate(-0.8deg); }
+  .product:nth-child(4n+4) { transform: rotate(1.6deg); }
+  .product .ph { position: relative; }
+  .product .ph img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 26px; }
+  .product .tag { position: absolute; right: -10px; top: -12px; width: 66px; height: 66px; border-radius: 50%; background: var(--orange); color: var(--cream-soft); display: grid; place-items: center; font-family: var(--round); font-weight: 700; font-size: 1.15rem; border: 2.5px solid var(--plum); transform: rotate(10deg); }
+  .product h3 { margin: 16px 0 4px; font-size: 1.4rem; }
+  .product p { color: var(--plum-soft); font-size: .95rem; margin-bottom: 12px; }
+  .rating { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; font-size: .8rem; font-weight: 700; color: var(--plum-soft); }
+  .rating span { display: inline-flex; gap: 3px; }
+  .rating svg { width: 18px; height: 18px; fill: var(--peg); }
+  .rating svg.on { fill: var(--orange); }
+  .add { width: 100%; min-height: 46px; border: 2.5px solid var(--plum); border-radius: 999px; background: var(--cream-soft); color: var(--plum); font-family: var(--round); font-weight: 600; font-size: 1rem; cursor: pointer; transition: background .2s, color .2s; }
+  .add:hover, .add.added { background: var(--plum); color: var(--cream-soft); }
 
-  .gram { display: grid; grid-template-columns: repeat(6, 1fr); gap: .8rem; }
-  .gram a { display: block; border-radius: 18px; overflow: hidden; aspect-ratio: 4/5; }
-  .gram img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-  .gram a:hover img { transform: scale(1.05); }
+  /* box */
+  section.box { padding: 0 0 90px; }
+  .box-card { background: var(--plum); color: var(--cream); border-radius: 48px; overflow: hidden; display: flex; flex-wrap: wrap; }
+  .box-card .media { flex: 1 1 420px; min-width: 0; position: relative; }
+  .box-card .media img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
+  .open-me { position: absolute; left: 24px; top: 24px; padding: 10px 18px; background: var(--butter); color: var(--plum); border: 2.5px solid var(--plum); border-radius: 999px; font-family: var(--round); font-weight: 700; font-size: 1.1rem; transform: rotate(-6deg); animation: bob 4s ease-in-out infinite; }
+  .box-card .copy { flex: 1 1 360px; min-width: 0; padding: 48px 44px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .box-card .eyebrow { color: var(--lav); }
+  .box-card h2 { font-size: clamp(2.4rem, 4.4vw, 3.8rem); }
+  .dots { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .dots li { display: flex; gap: 10px; align-items: center; }
+  .dots li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); flex: none; }
+  .dots li:nth-child(2)::before { background: var(--lav); }
+  .dots li:nth-child(3)::before { background: var(--butter); }
+  .box-card .btn { align-self: flex-start; border-color: var(--cream); box-shadow: 4px 4px 0 var(--cream); }
 
-  .news { text-align: center; }
-  .news h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
-  .news p { color: var(--plum-soft); margin: 1rem auto 1.8rem; max-width: 42ch; }
-  .news form { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
-  .news input { border: 2px solid var(--plum); border-radius: 999px; padding: .9rem 1.3rem; min-width: min(320px, 100%); background: var(--cream-soft); font: inherit; color: var(--plum); }
-  .news .note { font-size: .9rem; margin-top: 1rem; min-height: 1.4em; color: var(--orange-deep); font-family: var(--round); }
+  /* reel */
+  section.reel { padding: 0 0 90px; }
+  .reel-card { background: var(--orange); color: var(--cream-soft); border-radius: 48px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; }
+  .reel-card .copy { flex: 1 1 320px; min-width: 0; }
+  .reel-card .eyebrow { color: var(--plum); }
+  .reel-card h2 { font-size: clamp(2.4rem, 4.6vw, 4rem); margin-bottom: 14px; }
+  .phone { width: min(280px, 72vw); padding: 10px; background: var(--plum); border-radius: 40px; box-shadow: 10px 10px 0 var(--plum); transform: rotate(3deg); }
+  .phone video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 30px; }
 
-  footer { background: var(--orange); color: var(--cream-soft); padding: 4rem 0 2rem; margin-top: 3rem; border-radius: 56px 56px 0 0; }
-  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
-  .foot img { height: 64px; width: auto; margin-bottom: 1rem; }
-  .foot h3 { font-size: 1.1rem; margin-bottom: .6rem; }
-  .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
-  .foot a { text-decoration: none; }
-  .foot a:hover { text-decoration: underline; }
-  .base { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,246,234,.35); font-size: .9rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  /* feed */
+  section.feed { padding: 0 0 90px; }
+  .gram { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .gram a { display: block; border-radius: 20px; overflow: hidden; border: 2.5px solid var(--plum); }
+  .gram a:nth-child(odd) { transform: rotate(-1.5deg); }
+  .gram a:nth-child(even) { transform: rotate(1.5deg); }
+  .gram img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
+  /* promise */
+  section.promise { padding: 0 0 90px; }
+  section.promise h2 { text-align: center; font-size: clamp(2.2rem, 4vw, 3.4rem); margin-bottom: 32px; }
+  .promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .promises div { padding: 30px; }
+  .promises h3 { font-size: 1.6rem; margin-bottom: 8px; }
+  .p1 { background: var(--orange); color: var(--cream-soft); border-radius: 40px 40px 40px 10px; transform: rotate(-1.5deg); }
+  .p2 { background: var(--cream-soft); border: 2.5px solid var(--plum); border-radius: 40px 10px 40px 40px; transform: rotate(1deg); }
+  .p2 p { color: var(--plum-soft); }
+  .p3 { background: var(--lav); color: var(--cream-soft); border-radius: 10px 40px 40px 40px; transform: rotate(-1deg); }
 
-  @media (max-width: 900px) {
-    .hero-grid, .box, .reel-band { grid-template-columns: 1fr; }
-    .products, .values { grid-template-columns: repeat(2, 1fr); }
-    .gram { grid-template-columns: repeat(3, 1fr); }
-    .foot { grid-template-columns: 1fr 1fr; }
+  footer { background: var(--orange); color: var(--cream-soft); padding: 30px 0 40px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; }
+  .foot img { width: min(380px, 78vw); height: auto; }
+  .foot .tag { margin-top: 12px; font-family: var(--round); font-weight: 600; font-size: 1.25rem; }
+  .signup { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+  .signup label { display: block; font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+  .signup input { min-height: 50px; min-width: min(260px, 100%); padding: 0 18px; border: 2.5px solid var(--plum); border-radius: 999px; background: var(--cream-soft); color: var(--plum); font: inherit; }
+  .signup .btn { background: var(--plum); min-height: 50px; box-shadow: none; }
+  .signup .note { width: 100%; min-height: 1.4em; font-family: var(--round); font-weight: 600; }
+  .base { margin-top: 28px; padding-top: 18px; border-top: 2px solid color-mix(in srgb, var(--cream-soft) 40%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .9rem; }
+  .base a { text-decoration: none; }
+
+  @media (max-width: 860px) {
     .nav-links { display: none; }
-    .reel-band { justify-items: center; text-align: center; }
-    .reel-band p { margin-inline: auto; }
+    .hero { padding-top: 12px; gap: 36px; }
+    .hero-art { align-items: stretch; }
+    .bubble { margin-left: 0; align-self: flex-start; font-size: 1.05rem; }
+    .cat { align-self: center; }
+    .cat::before { right: -14px; }
+    .seal { width: 96px; height: 96px; right: 4px; bottom: -18px; }
+    .gram { grid-template-columns: repeat(3, 1fr); }
+    .box-card .copy { padding: 32px 26px; }
   }
-  @media (max-width: 560px) {
-    .products, .values { grid-template-columns: 1fr; }
-      section { padding: 3.5rem 0; }
+  @media (max-width: 480px) {
+    .products { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .product { padding: 10px 10px 12px; border-radius: 24px; box-shadow: 4px 4px 0 var(--plum); }
+    .product .tag { width: 50px; height: 50px; font-size: .9rem; right: -6px; top: -8px; }
+    .product h3 { font-size: 1.1rem; }
+    .product p { font-size: .85rem; }
+    .rating { font-size: 0; }
+    .rating svg { width: 14px; height: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
-<div class="promo" aria-hidden="true"><div class="promo-track">
-  <span>10% off your first box with HELLOMOOSH</span><span>Free shipping over $80</span><span>Made for cats and dogs</span><span>Squish tested, pet approved</span>
-  <span>10% off your first box with HELLOMOOSH</span><span>Free shipping over $80</span><span>Made for cats and dogs</span><span>Squish tested, pet approved</span>
+<div class="ticker" aria-hidden="true"><div>
+  <span>Free shipping over $80</span><span class="o">✦</span><span>Squish tested, boss approved</span><span class="l">✦</span><span>Made for cats and dogs (and the occasional rabbit)</span><span class="o">✦</span><span>10% off your first box: HELLOMOOSH</span><span class="l">✦</span>
+  <span>Free shipping over $80</span><span class="o">✦</span><span>Squish tested, boss approved</span><span class="l">✦</span><span>Made for cats and dogs (and the occasional rabbit)</span><span class="o">✦</span><span>10% off your first box: HELLOMOOSH</span><span class="l">✦</span>
 </div></div>
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="nav-logo" href="#top" aria-label="Moosh home"><img src="/assets/images/work/moosh/logo-orange.png" alt="moosh" width="1200" height="400"></a>
+    <a class="nav-logo" href="#top" aria-label="Moosh home"><img src="/assets/images/work/moosh/logo-orange.png" alt="moosh" width="1200" height="379"></a>
     <nav class="nav-links" aria-label="Shop">
-      <a href="#shop">Shop</a><a href="#box">Starter box</a><a href="#why">Why Moosh</a><a href="#social">@moosh</a>
+      <a class="wob" href="#squad">Shop the squish</a>
+      <a class="wob" href="#vibe">Pet vibe quiz</a>
+      <a class="wob" href="#box">Starter box</a>
     </nav>
-    <button class="cart" type="button" aria-live="polite">Cart <b id="cart-count">0</b></button>
+    <button class="btn bowl" type="button" aria-live="polite">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 11h18l-2 8a2 2 0 0 1-2 1.5H7A2 2 0 0 1 5 19z"/><path d="M8 11c0-3 1.8-5 4-5s4 2 4 5"/></svg>
+      Bowl <b id="bowl-count">0</b>
+    </button>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" style="padding:0">
-    <div class="wrap hero-grid">
-      <div class="reveal">
-        <p class="eyebrow">Good stuff for very good pets</p>
-        <h1>Gear that’s as <em>squishy</em> as they are.</h1>
-        <p class="lede">Moosh is a colourful pet essentials shop for walks, playtime and dinner. A real black tuxedo cat is the face of the brand, bringing a bit of attitude to everyday gear.</p>
-        <div class="hero-actions"><a class="btn" href="#shop">Shop the range →</a><a class="btn ghost" href="#box">Build a starter box</a></div>
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="tagline">soft goods for good pets</p>
+      <h1>Gear as <span class="squig">squishy<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 40 4, 70 28, 105 14 S 170 4, 205 16 S 265 26, 296 10" fill="none" stroke="#8f91e2" stroke-width="7" stroke-linecap="round"/></svg></span><br>as they are.</h1>
+      <p class="lede">Harnesses, leads, bowls and toys in colours that make walkies feel like a party. Tested by a panel of very opinionated cats and dogs.</p>
+      <div class="actions">
+        <a class="btn" href="#squad">Shop the squish</a>
+        <a class="btn light" href="#vibe">What's my pet's vibe?</a>
       </div>
-      <div class="hero-media reveal">
-        <img src="/assets/images/work/moosh/hero-cat.webp" alt="A black and white cat in a lavender Moosh harness lounging on an orange pouf." width="1169" height="1136">
-      </div>
+      <p class="tested"><svg width="74" height="20" viewBox="0 0 74 20" aria-hidden="true"><g fill="#8f91e2"><circle cx="6" cy="12" r="5"/><circle cx="22" cy="6" r="4"/><circle cx="38" cy="12" r="5"/><circle cx="54" cy="6" r="4"/><circle cx="68" cy="12" r="5"/></g></svg>Squish tested by 40 cats, 12 dogs and one very patient rabbit</p>
     </div>
-  </section>
-
-  <section id="shop">
-    <div class="wrap">
-      <div class="head">
-        <div><p class="eyebrow">the range</p><h2>Shop Moosh.</h2></div>
-        <div class="filters" role="group" aria-label="Filter products">
-          <button type="button" data-f="all" aria-pressed="true">All</button>
-          <button type="button" data-f="walk" aria-pressed="false">Walk</button>
-          <button type="button" data-f="eat" aria-pressed="false">Eat</button>
-          <button type="button" data-f="play" aria-pressed="false">Play</button>
+    <div class="hero-art">
+      <p class="bubble">Is it walkies o'clock yet?</p>
+      <div class="cat">
+        <img src="/assets/images/work/moosh/hero-cat.webp" alt="A black and white cat in a lavender Moosh harness lounging on an orange pouf" width="1169" height="1136">
+        <div class="seal" aria-hidden="true">
+          <svg class="ring" viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0"/></defs><circle cx="60" cy="60" r="58" fill="#f15904" stroke="#2a2140" stroke-width="3"/><text font-family="Fredoka, sans-serif" font-weight="600" font-size="12" fill="#fff6ea" textLength="268" lengthAdjust="spacing"><textPath href="#ring">NEW · CLOUD HARNESS · NEW · CLOUD HARNESS ·</textPath></text></svg>
+          <svg class="paw" viewBox="0 0 24 24" fill="#fff6ea"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></svg>
         </div>
       </div>
-      <div class="products">
-        <article class="product reveal" data-c="walk"><div class="ph"><img src="/assets/images/work/moosh/products/harness.webp" alt="Lavender Cloud Harness on a cat" width="640" height="640" loading="lazy"><span class="tag">New</span></div>
-          <div class="product-row"><h3>Cloud Harness</h3><span class="price">$59</span></div><p>Padded, adjustable and escape-artist approved.</p><button class="add" type="button">Add to cart</button></article>
-        <article class="product reveal" data-c="walk"><div class="ph"><img src="/assets/images/work/moosh/products/lead.webp" alt="Lavender braided rope lead with a cream wrap" width="640" height="640" loading="lazy"></div>
-          <div class="product-row"><h3>Wiggle Lead</h3><span class="price">$39</span></div><p>Chunky braided rope that’s soft on hands.</p><button class="add" type="button">Add to cart</button></article>
-        <article class="product reveal" data-c="eat"><div class="ph"><img src="/assets/images/work/moosh/products/bowl.webp" alt="Orange wavy slow-feeder bowl" width="640" height="640" loading="lazy"><span class="tag">Bestseller</span></div>
-          <div class="product-row"><h3>Ripple Bowl</h3><span class="price">$34</span></div><p>A slow feeder for speedy eaters.</p><button class="add" type="button">Add to cart</button></article>
-        <article class="product reveal" data-c="play"><div class="ph"><img src="/assets/images/work/moosh/products/plush.webp" alt="Cream and lavender squiggle plush toy" width="640" height="640" loading="lazy"></div>
-          <div class="product-row"><h3>Squiggle Plush</h3><span class="price">$22</span></div><p>Teddy-soft, squeaky and built to be carried everywhere.</p><button class="add" type="button">Add to cart</button></article>
-        <article class="product reveal" data-c="walk"><div class="ph"><img src="/assets/images/work/moosh/products/bandana.webp" alt="Lavender pet bandana on wavy tissue paper" width="640" height="640" loading="lazy"></div>
-          <div class="product-row"><h3>Lilac Bandana</h3><span class="price">$24</span></div><p>Washed cotton, snap closure, extra charm.</p><button class="add" type="button">Add to cart</button></article>
-        <article class="product reveal" data-c="play"><div class="ph"><img src="/assets/images/work/moosh/products/rope.webp" alt="Cream cotton knot rope toy" width="640" height="640" loading="lazy"></div>
-          <div class="product-row"><h3>Knot Rope</h3><span class="price">$16</span></div><p>Natural cotton for tug-of-war champions.</p><button class="add" type="button">Add to cart</button></article>
-      </div>
     </div>
   </section>
 
-  <section id="box" style="padding-top:0">
-    <div class="wrap box reveal">
-      <img src="/assets/images/work/moosh/box.webp" alt="An open orange Moosh box with a lavender bandana, a rope toy and a paw-print card on wavy tissue." width="1536" height="1024" loading="lazy">
-      <div class="box-copy">
-        <p class="eyebrow" style="color:var(--cream)">the starter box</p>
-        <h2>Unbox the wiggle.</h2>
-        <ul><li>Pick any three pieces, save 15%</li><li>Wrapped in our squiggle tissue</li><li>A handwritten note from the team</li></ul>
-        <a class="btn" href="#shop">Build your box →</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="why" style="padding-top:0">
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q 120 0 240 40 T 480 40 T 720 40 T 960 40 T 1200 40 T 1440 40 V80 H0Z" fill="#8f91e2"/></svg>
+  <section class="vibe" id="vibe">
     <div class="wrap">
-      <div class="head"><div><p class="eyebrow">why moosh</p><h2>Soft on pets. Easy on you.</h2></div></div>
-      <div class="values">
-        <div class="value reveal"><h3>Squish tested</h3><p>Every piece is tried by a panel of very opinionated cats and dogs before it goes on sale.</p></div>
-        <div class="value reveal"><h3>Made to last</h3><p>Braided rope, food-safe silicone and washable cotton. Fewer replacements, less landfill.</p></div>
-        <div class="value reveal"><h3>Colour that pops</h3><p>Orange, lavender and cream that look good on the walk, the floor and the feed.</p></div>
+      <div class="q">
+        <p class="eyebrow">60-second pet personality test</p>
+        <h2>What's your pet's vibe?</h2>
+        <div class="chips" role="group" aria-label="Pick your pet's vibe">
+          <button class="chip" type="button" data-vibe="zoomie" aria-pressed="true">Zoomie machine</button>
+          <button class="chip" type="button" data-vibe="couch" aria-pressed="false">Couch potato</button>
+          <button class="chip" type="button" data-vibe="escape" aria-pressed="false">Escape artist</button>
+          <button class="chip" type="button" data-vibe="snack" aria-pressed="false">Snack goblin</button>
+        </div>
+      </div>
+      <div class="rec wob" aria-live="polite">
+        <img id="rec-img" src="/assets/images/work/moosh/products/lead.webp" alt="Wiggle Lead" width="640" height="640">
+        <p class="verdict" id="rec-verdict">Verdict: certified zoomie</p>
+        <div class="row"><h3 id="rec-name">Wiggle Lead</h3><span class="price" id="rec-price">$39</span></div>
+        <p class="line" id="rec-line">Chunky braided rope, soft on your hands when they spot a squirrel.</p>
+        <button class="btn add-rec" type="button">Pop it in the bowl</button>
+      </div>
+    </div>
+  </section>
+  <svg class="wave flip" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q 120 0 240 40 T 480 40 T 720 40 T 960 40 T 1200 40 T 1440 40 V80 H0Z" fill="#8f91e2"/></svg>
+
+  <section class="squad" id="squad">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow">the range</p><h2>Meet the squish squad.</h2></div>
+        <p class="note">Every piece gets a squish rating from our test panel. Five paws means maximum smoosh.</p>
+      </div>
+      <div class="products">
+        <article class="product wob" data-score="5"><div class="ph"><img src="/assets/images/work/moosh/products/harness.webp" alt="Lavender Cloud Harness on a cat" width="640" height="640" loading="lazy"><span class="tag">$59</span></div><h3>Cloud Harness</h3><p>Padded, adjustable and escape-artist approved.</p><div class="rating"></div><button class="add" type="button">Add to bowl</button></article>
+        <article class="product wob" data-score="4"><div class="ph"><img src="/assets/images/work/moosh/products/lead.webp" alt="Lavender braided rope lead with a cream wrap" width="640" height="640" loading="lazy"><span class="tag">$39</span></div><h3>Wiggle Lead</h3><p>Chunky braided rope that's soft on hands.</p><div class="rating"></div><button class="add" type="button">Add to bowl</button></article>
+        <article class="product wob" data-score="3"><div class="ph"><img src="/assets/images/work/moosh/products/bowl.webp" alt="Orange wavy slow-feeder bowl" width="640" height="640" loading="lazy"><span class="tag">$34</span></div><h3>Ripple Bowl</h3><p>A slow feeder for speedy eaters.</p><div class="rating"></div><button class="add" type="button">Add to bowl</button></article>
+        <article class="product wob" data-score="5"><div class="ph"><img src="/assets/images/work/moosh/products/plush.webp" alt="Cream and lavender squiggle plush toy" width="640" height="640" loading="lazy"><span class="tag">$22</span></div><h3>Squiggle Plush</h3><p>Teddy-soft, squeaky and carried everywhere.</p><div class="rating"></div><button class="add" type="button">Add to bowl</button></article>
+        <article class="product wob" data-score="4"><div class="ph"><img src="/assets/images/work/moosh/products/bandana.webp" alt="Lavender pet bandana on wavy tissue paper" width="640" height="640" loading="lazy"><span class="tag">$24</span></div><h3>Lilac Bandana</h3><p>Washed cotton, snap closure, extra charm.</p><div class="rating"></div><button class="add" type="button">Add to bowl</button></article>
+        <article class="product wob" data-score="3"><div class="ph"><img src="/assets/images/work/moosh/products/rope.webp" alt="Cream cotton knot rope toy" width="640" height="640" loading="lazy"><span class="tag">$16</span></div><h3>Knot Rope</h3><p>Natural cotton for tug-of-war champions.</p><div class="rating"></div><button class="add" type="button">Add to bowl</button></article>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap reel-band reveal">
-      <div>
-        <p class="eyebrow" style="color:#f7a26b">now playing</p>
+  <section class="box" id="box">
+    <div class="wrap box-card">
+      <div class="media">
+        <img src="/assets/images/work/moosh/box.webp" alt="An open orange Moosh box with a lavender bandana, a rope toy and a paw-print card" width="1536" height="1024" loading="lazy">
+        <span class="open-me" aria-hidden="true">Open me!</span>
+      </div>
+      <div class="copy">
+        <p class="eyebrow">the starter box</p>
+        <h2>Unbox the wiggle.</h2>
+        <ul class="dots"><li>Pick any three pieces, save 15%</li><li>Wrapped in squiggle tissue, tied with a bow</li><li>A handwritten note, addressed to your pet</li></ul>
+        <a class="btn" href="#squad">Build your box</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reel">
+    <div class="wrap reel-card">
+      <div class="copy">
+        <p class="eyebrow">now playing</p>
         <h2>Walk. Eat. Squish. Repeat.</h2>
-        <p>Fifteen seconds of the Moosh range. Made for Reels, TikTok and Stories.</p>
+        <p>Fifteen seconds of the Moosh range, made for Reels, TikTok and Stories.</p>
       </div>
       <div class="phone"><video src="/assets/video/moosh-reel.mp4" poster="/assets/video/moosh-reel-poster.jpg" autoplay muted loop playsinline aria-label="Moosh product reel"></video></div>
     </div>
   </section>
 
-  <section id="social" style="padding-top:0">
+  <section class="feed" id="social">
     <div class="wrap">
-      <div class="head"><div><p class="eyebrow">@moosh</p><h2>On the feed.</h2></div><a class="btn ghost" href="/work/moosh.html#socials">See the social kit</a></div>
+      <div class="head"><div><p class="eyebrow">@moosh</p><h2>On the feed.</h2></div><a class="btn light" href="/work/moosh.html#socials">See the social kit</a></div>
       <div class="gram">
-        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/01-meet-moosh.webp" alt="Social post: Meet Moosh" loading="lazy"></a>
-        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/02-mooshiest.webp" alt="Social post: Made for the mooshiest member of the family" loading="lazy"></a>
-        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/03-wiggle-bowl.webp" alt="Social post: The Ripple Bowl" loading="lazy"></a>
-        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/04-walk-eat-squish.webp" alt="Social post: Walk. Eat. Squish. Repeat." loading="lazy"></a>
-        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/05-unbox.webp" alt="Social post: Unbox the wiggle" loading="lazy"></a>
-        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/06-harness-tips.webp" alt="Social post: 3 signs your cat is ready for a harness" loading="lazy"></a>
+        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/01-meet-moosh.webp" alt="Social post: Meet Moosh" width="720" height="900" loading="lazy"></a>
+        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/02-mooshiest.webp" alt="Social post: Made for the mooshiest member of the family" width="720" height="900" loading="lazy"></a>
+        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/03-wiggle-bowl.webp" alt="Social post: The Ripple Bowl" width="720" height="900" loading="lazy"></a>
+        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/04-walk-eat-squish.webp" alt="Social post: Walk. Eat. Squish. Repeat." width="720" height="900" loading="lazy"></a>
+        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/05-unbox.webp" alt="Social post: Unbox the wiggle" width="720" height="900" loading="lazy"></a>
+        <a href="/work/moosh.html#socials"><img src="/assets/images/work/moosh/social/06-harness-tips.webp" alt="Social post: 3 signs your cat is ready for a harness" width="720" height="900" loading="lazy"></a>
       </div>
     </div>
   </section>
 
-  <section class="news" style="padding-top:0">
+  <section class="promise">
     <div class="wrap">
-      <p class="eyebrow">the moosh list</p>
-      <h2>Get 10% off your first box.</h2>
-      <p>New drops, pet care tips and the occasional photo of a very good boy. No spam, just squish.</p>
-      <form id="news" novalidate>
-        <label class="visually-hidden" for="email" style="position:absolute;left:-9999px">Email</label>
-        <input id="email" type="email" placeholder="you@email.com" autocomplete="off">
-        <button class="btn" type="submit">Sign me up</button>
-      </form>
-      <p class="note" id="note" aria-live="polite"></p>
+      <h2>The Moosh paw-mise.</h2>
+      <div class="promises">
+        <div class="p1 wob"><h3>Squish tested</h3><p>If our test panel won't nap on it, it doesn't ship.</p></div>
+        <div class="p2 wob"><h3>Chew-proof-ish</h3><p>Braided rope and food-safe silicone, built for teething terrors.</p></div>
+        <div class="p3 wob"><h3>Wiggle-room returns</h3><p>Not their vibe? Send it back within 30 days, no questions, no side-eye.</p></div>
+      </div>
     </div>
   </section>
 </main>
 
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q 120 0 240 40 T 480 40 T 720 40 T 960 40 T 1200 40 T 1440 40 V80 H0Z" fill="#f15904"/></svg>
 <footer>
-  <div class="wrap foot">
-    <div><img src="/assets/images/work/moosh/logo-cream.png" alt="moosh" width="1200" height="400"><p>Soft goods for good pets.</p></div>
-    <div><h3>Shop</h3><ul><li><a href="#shop">Walk</a></li><li><a href="#shop">Eat</a></li><li><a href="#shop">Play</a></li><li><a href="#box">Starter box</a></li></ul></div>
-    <div><h3>Moosh</h3><ul><li><a href="#why">Why Moosh</a></li><li><a href="#social">Socials</a></li><li><a href="/work/moosh.html">Case study</a></li></ul></div>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="/assets/images/work/moosh/logo-cream.png" alt="moosh" width="1200" height="379">
+        <p class="tag">Soft goods for good pets.</p>
+      </div>
+      <form class="signup" id="signup" novalidate>
+        <div><label for="email">Join the Moosh list for 10% off</label><input id="email" type="email" placeholder="you@email.com" autocomplete="email"></div>
+        <button class="btn" type="submit">Sign me up</button>
+        <p class="note" id="note" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="base"><p>© 2026 Moosh</p><p><a href="/work/moosh.html">Brand, site, socials and reel by April Wray</a></p></div>
   </div>
-  <div class="wrap base"><p>© 2026 Moosh</p><p>Brand, site, socials and reel by April Wray</p></div>
 </footer>
 
 <script>
 (() => {
-  let n = 0; const count = document.getElementById('cart-count');
+  const count = document.getElementById('bowl-count');
+  let n = 0;
+  const bump = () => { n++; count.textContent = n; count.classList.add('bump'); setTimeout(() => count.classList.remove('bump'), 250); };
   document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
-    n++; count.textContent = n; count.classList.add('bump'); setTimeout(() => count.classList.remove('bump'), 250);
-    b.classList.add('added'); b.textContent = 'Added ✓'; setTimeout(() => { b.classList.remove('added'); b.textContent = 'Add to cart'; }, 1400);
+    bump(); b.classList.add('added'); b.textContent = 'In the bowl ✓';
+    setTimeout(() => { b.classList.remove('added'); b.textContent = 'Add to bowl'; }, 1400);
   }));
-  const fb = document.querySelectorAll('.filters button');
-  fb.forEach(b => b.addEventListener('click', () => {
-    fb.forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.querySelectorAll('.product').forEach(p => { p.hidden = b.dataset.f !== 'all' && p.dataset.c !== b.dataset.f; });
-  }));
-  document.getElementById('news').addEventListener('submit', e => {
-    e.preventDefault(); document.getElementById('note').textContent = 'Launching soon.';
+  document.querySelector('.add-rec').addEventListener('click', bump);
+
+  const paw = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></svg>';
+  document.querySelectorAll('.product').forEach(p => {
+    const s = Number(p.dataset.score);
+    const r = p.querySelector('.rating');
+    r.innerHTML = 'Squish rating <span role="img" aria-label="Squish rating ' + s + ' out of 5">' + Array.from({ length: 5 }, (_, i) => paw.replace('<svg', '<svg class="' + (i < s ? 'on' : '') + '"')).join('') + '</span>';
   });
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 }) : null;
-  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  const P = '/assets/images/work/moosh/products/';
+  const recs = {
+    zoomie: [P + 'lead.webp', 'Wiggle Lead', '$39', 'Verdict: certified zoomie', 'Chunky braided rope, soft on your hands when they spot a squirrel.'],
+    couch: [P + 'plush.webp', 'Squiggle Plush', '$22', 'Verdict: professional napper', 'Teddy-soft, squeaky and the perfect chin rest for marathon naps.'],
+    escape: [P + 'harness.webp', 'Cloud Harness', '$59', 'Verdict: escape artist', 'Padded, adjustable and Houdini-proof, so walkies stay walkies.'],
+    snack: [P + 'bowl.webp', 'Ripple Bowl', '$34', 'Verdict: snack goblin', 'A slow feeder with wavy ridges, so dinner lasts longer than four seconds.']
+  };
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    const [img, name, price, verdict, line] = recs[c.dataset.vibe];
+    const im = document.getElementById('rec-img'); im.src = img; im.alt = name;
+    document.getElementById('rec-name').textContent = name;
+    document.getElementById('rec-price').textContent = price;
+    document.getElementById('rec-verdict').textContent = verdict;
+    document.getElementById('rec-line').textContent = line;
+  }));
+
+  document.getElementById('signup').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('note').textContent = 'Thanks! This is a concept site, so nothing was sent.';
+  });
 })();
 </script>
 </body>
