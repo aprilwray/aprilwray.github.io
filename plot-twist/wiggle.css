@@ -138,36 +138,37 @@ a { color: inherit; }
 }
 
 .hero .blob img {
-  width: 125%;
-  max-width: none;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 60% 50%;
-  transform: rotate(-3deg) scale(1.05);
+  object-position: 50% 40%;
+  transform: rotate(-3deg) scale(1.08);
 }
 
-.sticker {
+.hangtag {
   position: absolute;
-  right: -10px;
-  top: -28px;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
+  left: -14px;
+  bottom: 34px;
+  z-index: 3;
+  width: 168px;
+  padding: 30px 16px 16px;
   background: var(--cream);
   color: var(--blue);
-  display: grid;
-  place-items: center;
+  border-radius: 14px 14px 22px 22px;
+  clip-path: polygon(22% 0, 78% 0, 100% 14%, 100% 100%, 0 100%, 0 14%);
+  box-shadow: 8px 8px 0 var(--flame);
   text-align: center;
-  font: 800 0.95rem/1.05 "Bricolage Grotesque", sans-serif;
+  font: 800 0.72rem/1.25 "Bricolage Grotesque", sans-serif;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  transform: rotate(12deg);
-  z-index: 3;
-  animation: spin 14s linear infinite;
+  transform: rotate(-8deg);
+  transform-origin: 50% 0;
+  transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-
-.sticker b { display: block; font-size: 2.2rem; color: var(--flame); }
-
-@keyframes spin { to { transform: rotate(372deg); } }
+.hero-visual:hover .hangtag { transform: rotate(-3deg); }
+.hangtag .hole { position: absolute; left: 50%; top: 10px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--blue); }
+.hangtag .k { display: block; color: var(--flame); }
+.hangtag b { display: block; margin: 6px 0; font-size: 1.15rem; line-height: 1.05; letter-spacing: 0.02em; color: var(--blue); }
 
 .divider {
   position: absolute;
@@ -485,8 +486,8 @@ a { color: inherit; }
   .nav nav .pill:not(.fill) { display: none; }
   .hero { grid-template-columns: 1fr; padding: 10px 20px 110px; min-height: 0; }
   .hero h1 { font-size: 4.4rem; }
-  .sticker { width: 104px; height: 104px; font-size: 0.7rem; top: -26px; }
-  .sticker b { font-size: 1.5rem; }
+  .hangtag { width: 132px; left: -6px; bottom: 22px; padding: 26px 12px 12px; font-size: 0.62rem; }
+  .hangtag b { font-size: 0.95rem; }
   .marq { margin-left: -20px; margin-right: -20px; width: calc(100% + 40px); }
   .marq div { font-size: 1.7rem; }
   .drop { padding: 80px 20px 100px; }
@@ -503,7 +504,8 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marq div, .sticker { animation: none; }
+  .marq div { animation: none; }
+  .hangtag { transition: none; }
   .pill, .blk { transition: none; }
   .pill.wig:hover, .blk:hover { transform: none; }
 }
